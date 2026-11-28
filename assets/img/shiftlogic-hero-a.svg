@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a47"/><stop offset="1" stop-color="#081d32"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6fbff" stop-opacity="0.98"/><stop offset="1" stop-color="#e4eef7" stop-opacity="0.95"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cc1f2"/><stop offset="1" stop-color="#4f93d8"/></linearGradient>
+  <style>
+    .small{font:700 18px/1.2 Arial,sans-serif;letter-spacing:2px;fill:#8ec3f4}.title{font:700 28px/1.2 Arial,sans-serif;fill:#0a2743}.txt{font:500 20px/1.45 Arial,sans-serif;fill:#496277}.num{font:700 13px Arial,sans-serif;fill:#5d88ad}.light{fill:#d7e8f5}.panel{fill:url(#panel);stroke:#bad1e4;stroke-width:2}.line{stroke:#7fb6e9;stroke-width:4;stroke-linecap:round}.muted{fill:#edf5fc;stroke:#bad0e0;stroke-width:2}.chip{fill:#eff6fc;stroke:#bfd3e3;stroke-width:1.5}.chiptext{font:700 13px Arial,sans-serif;fill:#3f607d}.white{fill:#fff}.sub{font:600 16px Arial,sans-serif;fill:#55758e}.gridline{stroke:#c5d6e4;stroke-width:1}</style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<polygon points="0,0 460,0 240,900 0,900" fill="#123c61" opacity="0.35"/>
+<rect x="78" y="62" width="1444" height="776" rx="22" class="panel"/>
+<text x="118" y="123" class="small">SHIFTLOGIC / OPERATIONS PLANNING</text>
+<text x="118" y="165" class="title">Schichtplanung &amp; Abdeckung</text>
+<rect x="118" y="205" width="720" height="520" rx="16" class="muted"/>
+<rect x="870" y="205" width="586" height="238" rx="16" class="muted"/>
+<rect x="870" y="465" width="586" height="260" rx="16" class="muted"/>
+<line x1="118" y1="260" x2="838" y2="260" class="gridline"/><line x1="118" y1="330" x2="838" y2="330" class="gridline"/><line x1="118" y1="400" x2="838" y2="400" class="gridline"/><line x1="118" y1="470" x2="838" y2="470" class="gridline"/><line x1="118" y1="540" x2="838" y2="540" class="gridline"/><line x1="118" y1="610" x2="838" y2="610" class="gridline"/><line x1="118" y1="680" x2="838" y2="680" class="gridline"/><line x1="200" y1="205" x2="200" y2="725" class="gridline"/><line x1="305" y1="205" x2="305" y2="725" class="gridline"/><line x1="410" y1="205" x2="410" y2="725" class="gridline"/><line x1="515" y1="205" x2="515" y2="725" class="gridline"/><line x1="620" y1="205" x2="620" y2="725" class="gridline"/><line x1="725" y1="205" x2="725" y2="725" class="gridline"/>
+<rect x="200" y="274" width="95" height="42" rx="10" fill="#8ec3f4"/><rect x="410" y="274" width="95" height="42" rx="10" fill="#d9ebf8"/>
+<rect x="515" y="344" width="95" height="42" rx="10" fill="#8ec3f4"/><rect x="620" y="414" width="95" height="42" rx="10" fill="#cfe0ee"/>
+<rect x="305" y="484" width="95" height="42" rx="10" fill="#8ec3f4"/><rect x="725" y="554" width="95" height="42" rx="10" fill="#d9ebf8"/>
+<text x="900" y="245" class="sub">Abdeckung heute</text>
+<rect x="900" y="272" width="516" height="24" rx="12" fill="#dbeaf6"/><rect x="900" y="272" width="448" height="24" rx="12" fill="url(#accent)"/>
+<text x="900" y="340" class="sub">Offene Konflikte</text><text x="1372" y="340" class="title" style="font-size:44px">3</text>
+<text x="900" y="505" class="sub">Optimierung</text>
+<path d="M920 670 L1020 610 L1120 635 L1220 560 L1320 520 L1416 488" fill="none" class="line"/>
+<circle cx="1220" cy="560" r="9" fill="#4f93d8"/><circle cx="1416" cy="488" r="10" fill="#8cc1f2"/>
+<rect x="915" y="760" width="122" height="34" rx="17" class="chip"/><text x="944" y="782" class="chiptext">Constraint</text>
+<rect x="1053" y="760" width="118" height="34" rx="17" class="chip"/><text x="1084" y="782" class="chiptext">Coverage</text>
+<rect x="1188" y="760" width="112" height="34" rx="17" class="chip"/><text x="1218" y="782" class="chiptext">Rules</text>
+</svg>

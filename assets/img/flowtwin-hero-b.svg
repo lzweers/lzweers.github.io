@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a47"/><stop offset="1" stop-color="#081d32"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6fbff" stop-opacity="0.98"/><stop offset="1" stop-color="#e4eef7" stop-opacity="0.95"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cc1f2"/><stop offset="1" stop-color="#4f93d8"/></linearGradient>
+  <style>
+    .small{font:700 18px/1.2 Arial,sans-serif;letter-spacing:2px;fill:#8ec3f4}.title{font:700 28px/1.2 Arial,sans-serif;fill:#0a2743}.txt{font:500 20px/1.45 Arial,sans-serif;fill:#496277}.num{font:700 13px Arial,sans-serif;fill:#5d88ad}.light{fill:#d7e8f5}.panel{fill:url(#panel);stroke:#bad1e4;stroke-width:2}.line{stroke:#7fb6e9;stroke-width:4;stroke-linecap:round}.muted{fill:#edf5fc;stroke:#bad0e0;stroke-width:2}.chip{fill:#eff6fc;stroke:#bfd3e3;stroke-width:1.5}.chiptext{font:700 13px Arial,sans-serif;fill:#3f607d}.white{fill:#fff}.sub{font:600 16px Arial,sans-serif;fill:#55758e}.gridline{stroke:#c5d6e4;stroke-width:1}</style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<polygon points="0,660 420,520 620,900 0,900" fill="#123c61" opacity="0.25"/>
+<rect x="82" y="62" width="1436" height="776" rx="22" class="panel"/>
+<text x="122" y="123" class="small">FLOWTWIN / BOTTLENECK ANALYSIS</text>
+<text x="122" y="165" class="title">Szenarien, Heatmaps &amp; Engpässe</text>
+<rect x="122" y="214" width="880" height="552" rx="18" class="muted"/>
+<rect x="1032" y="214" width="430" height="552" rx="18" fill="#0e2842"/>
+<rect x="170" y="270" width="430" height="230" rx="16" fill="#0d2a45"/>
+<rect x="626" y="270" width="330" height="230" rx="16" fill="#0d2a45"/>
+<rect x="170" y="530" width="786" height="180" rx="16" fill="#edf5fc" stroke="#c3d6e5" stroke-width="2"/>
+<path d="M194 654 L276 624 L350 642 L462 594 L548 570 L688 506 L742 528 L840 478 L930 454" fill="none" class="line"/>
+<circle cx="840" cy="478" r="9" fill="#8cc1f2"/>
+<circle cx="930" cy="454" r="10" fill="#5ea7e9"/>
+<g fill="#9bc8f0"><circle cx="420" cy="382" r="18" opacity="0.35"/><circle cx="476" cy="392" r="26" opacity="0.45"/><circle cx="520" cy="374" r="14" opacity="0.42"/></g>
+<text x="1080" y="260" class="white" style="font:700 16px Arial,sans-serif;letter-spacing:2px">HOTSPOTS</text>
+<text x="1080" y="315" class="white" style="font:700 44px Arial,sans-serif;">03</text>
+<text x="1160" y="315" class="sub" style="fill:#bdd9ef">kritische Zonen</text>
+<text x="1080" y="420" class="white" style="font:700 44px Arial,sans-serif;">+18%</text>
+<text x="1190" y="420" class="sub" style="fill:#bdd9ef">mit Alternativlayout</text>
+<text x="1080" y="520" class="white" style="font:700 44px Arial,sans-serif;">42 s</text>
+<text x="1190" y="520" class="sub" style="fill:#bdd9ef">Ø Wartezeit</text>
+<rect x="1080" y="650" width="136" height="32" rx="16" fill="#163852" stroke="#3a6487"/><text x="1117" y="671" class="white" style="font:700 13px Arial,sans-serif">Heatmap</text>
+<rect x="1232" y="650" width="124" height="32" rx="16" fill="#163852" stroke="#3a6487"/><text x="1266" y="671" class="white" style="font:700 13px Arial,sans-serif">KPIs</text>
+</svg>

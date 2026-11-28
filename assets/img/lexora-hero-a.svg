@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a47"/><stop offset="1" stop-color="#081d32"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6fbff" stop-opacity="0.98"/><stop offset="1" stop-color="#e4eef7" stop-opacity="0.95"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cc1f2"/><stop offset="1" stop-color="#4f93d8"/></linearGradient>
+  <style>
+    .small{font:700 18px/1.2 Arial,sans-serif;letter-spacing:2px;fill:#8ec3f4}.title{font:700 28px/1.2 Arial,sans-serif;fill:#0a2743}.txt{font:500 20px/1.45 Arial,sans-serif;fill:#496277}.num{font:700 13px Arial,sans-serif;fill:#5d88ad}.light{fill:#d7e8f5}.panel{fill:url(#panel);stroke:#bad1e4;stroke-width:2}.line{stroke:#7fb6e9;stroke-width:4;stroke-linecap:round}.muted{fill:#edf5fc;stroke:#bad0e0;stroke-width:2}.chip{fill:#eff6fc;stroke:#bfd3e3;stroke-width:1.5}.chiptext{font:700 13px Arial,sans-serif;fill:#3f607d}.white{fill:#fff}.sub{font:600 16px Arial,sans-serif;fill:#55758e}.gridline{stroke:#c5d6e4;stroke-width:1}</style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect x="76" y="62" width="1448" height="776" rx="22" class="panel"/>
+<text x="116" y="123" class="small">LEXORA / DOCUMENT INTELLIGENCE</text>
+<text x="116" y="165" class="title">Extraktion, semantische Prüfung &amp; Quellen</text>
+<rect x="116" y="205" width="544" height="560" rx="18" fill="#fbfdff" stroke="#c1d4e3" stroke-width="2"/>
+<rect x="696" y="205" width="760" height="560" rx="18" class="muted"/>
+<text x="150" y="252" class="sub">RECHNUNG</text>
+<text x="150" y="316" class="title" style="font-size:36px">NordTech GmbH</text>
+<text x="150" y="370" class="txt">RE-2026-0042</text>
+<text x="150" y="408" class="txt">24.11.2026</text>
+<text x="150" y="486" class="title" style="font-size:52px">1.190,00 €</text>
+<rect x="150" y="544" width="180" height="34" rx="17" class="chip"/><text x="196" y="566" class="chiptext">Bestellung</text>
+<rect x="346" y="544" width="154" height="34" rx="17" class="chip"/><text x="390" y="566" class="chiptext">Rechnung</text>
+<text x="728" y="250" class="sub">Extrahierte Daten</text>
+<rect x="728" y="290" width="692" height="48" rx="12" fill="#ffffff" stroke="#c4d5e3" stroke-width="2"/><rect x="728" y="364" width="692" height="48" rx="12" fill="#ffffff" stroke="#c4d5e3" stroke-width="2"/><rect x="728" y="438" width="692" height="48" rx="12" fill="#ffffff" stroke="#c4d5e3" stroke-width="2"/><rect x="728" y="512" width="692" height="48" rx="12" fill="#ffffff" stroke="#c4d5e3" stroke-width="2"/><rect x="728" y="586" width="692" height="48" rx="12" fill="#ffffff" stroke="#c4d5e3" stroke-width="2"/>
+<rect x="744" y="302" width="120" height="24" rx="12" fill="#e3eff9"/><text x="768" y="319" class="chiptext">Lieferant</text><text x="980" y="320" class="txt">NordTech GmbH</text>
+<rect x="744" y="376" width="130" height="24" rx="12" fill="#e3eff9"/><text x="770" y="393" class="chiptext">Rechnungsnr.</text><text x="980" y="394" class="txt">RE-2026-0042</text>
+<rect x="744" y="450" width="106" height="24" rx="12" fill="#e3eff9"/><text x="774" y="467" class="chiptext">Betrag</text><text x="980" y="468" class="txt">1.190,00 €</text>
+<rect x="744" y="524" width="130" height="24" rx="12" fill="#e3eff9"/><text x="768" y="541" class="chiptext">Bestellbezug</text><text x="980" y="542" class="txt">Fehlt – Review nötig</text>
+<rect x="744" y="598" width="118" height="24" rx="12" fill="#e3eff9"/><text x="780" y="615" class="chiptext">Vertrauen</text><text x="980" y="616" class="txt">91 %</text>
+<rect x="728" y="708" width="280" height="36" rx="18" fill="#d9eaf7"/><text x="770" y="731" class="chiptext">Quelle im Dokument markiert</text>
+</svg>

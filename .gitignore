@@ -1,0 +1,12 @@
+START-HIER.md
+UPDATE-*.md
+*.ps1
+*.zip
+.env
+.env.*
+.vscode/
+node_modules/
+backups/
+*.bak
+Thumbs.db
+.DS_Store

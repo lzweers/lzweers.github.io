@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b233d"/><stop offset=".68" stop-color="#255475"/><stop offset="1" stop-color="#7c8592"/></linearGradient><radialGradient id="glow"><stop stop-color="#dca663" stop-opacity=".8"/><stop offset="1" stop-color="#ed9a65" stop-opacity="0"/></radialGradient></defs>
+ <rect width="900" height="510" fill="url(#sky)"/>
+ <circle cx="665" cy="275" r="145" fill="url(#glow)"/>
+ <g fill="#0e2c43"><path d="M0 380 150 295 295 353 415 273 568 359 700 280 900 358v152H0Z"/><path d="M0 433 167 362 283 415 450 356 621 424 780 351 900 399v111H0Z" fill="#122f38"/></g>
+ <g fill="#133a43" stroke="#0c2832" stroke-width="5"><path d="M96 453V145l-51 63 28-112 23 31 20-54 22 104-38-43V453Z"/><path d="M214 456V185l-46 47 19-95 26 40 22-51 27 101-44-35v264Z"/><path d="M769 457V160l-48 45 26-114 29 45 22-52 28 114-51-42v301Z"/><path d="M857 457V185l-36 34 17-74 20 23 15-43 22 82-36-27v277Z"/></g>
+ <path d="M0 475Q225 430 450 470T900 456v54H0Z" fill="#1f4943"/>
+ <g><path d="M530 375 615 296 718 372v112H530Z" fill="#26373e" stroke="#15282f" stroke-width="7"/><path d="m508 379 113-120 122 120-122-39Z" fill="#22353f" stroke="#142932" stroke-width="8"/><rect x="567" y="387" width="45" height="48" fill="#eaa95e"/><rect x="648" y="388" width="43" height="47" fill="#eaa95e"/><path d="M616 418h33v66h-33z" fill="#112e38"/><rect x="577" y="397" width="25" height="27" fill="#fbc97b"/><rect x="657" y="397" width="25" height="27" fill="#fbc97b"/><path d="M622 280v-33h22v51" fill="#25353a"/></g>
+ <path d="M440 510q86-107 180-101 90-4 184 101Z" fill="#597063" opacity=".65"/>
+ <g fill="#6b9e96"><circle cx="324" cy="387" r="9"/><circle cx="350" cy="398" r="5"/><circle cx="387" cy="409" r="7"/><circle cx="790" cy="424" r="9"/></g>
+ <text x="58" y="80" fill="#dcecf2" font-family="Arial" font-size="18" letter-spacing="4">INTERACTIVE 3D / GAME DESIGN</text>
+ <rect x="55" y="96" width="240" height="2" fill="#8eb4cc" opacity=".8"/>
+</svg>

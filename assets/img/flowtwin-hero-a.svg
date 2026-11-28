@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a47"/><stop offset="1" stop-color="#081d32"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6fbff" stop-opacity="0.98"/><stop offset="1" stop-color="#e4eef7" stop-opacity="0.95"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cc1f2"/><stop offset="1" stop-color="#4f93d8"/></linearGradient>
+  <style>
+    .small{font:700 18px/1.2 Arial,sans-serif;letter-spacing:2px;fill:#8ec3f4}.title{font:700 28px/1.2 Arial,sans-serif;fill:#0a2743}.txt{font:500 20px/1.45 Arial,sans-serif;fill:#496277}.num{font:700 13px Arial,sans-serif;fill:#5d88ad}.light{fill:#d7e8f5}.panel{fill:url(#panel);stroke:#bad1e4;stroke-width:2}.line{stroke:#7fb6e9;stroke-width:4;stroke-linecap:round}.muted{fill:#edf5fc;stroke:#bad0e0;stroke-width:2}.chip{fill:#eff6fc;stroke:#bfd3e3;stroke-width:1.5}.chiptext{font:700 13px Arial,sans-serif;fill:#3f607d}.white{fill:#fff}.sub{font:600 16px Arial,sans-serif;fill:#55758e}.gridline{stroke:#c5d6e4;stroke-width:1}</style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect x="80" y="62" width="1440" height="776" rx="22" class="panel"/>
+<text x="120" y="123" class="small">FLOWTWIN / WAREHOUSE SIMULATION</text>
+<text x="120" y="165" class="title">Interaktive Lager- &amp; Materialfluss-Simulation</text>
+<rect x="120" y="205" width="920" height="560" rx="18" fill="#0d2a45"/>
+<rect x="1080" y="205" width="378" height="560" rx="18" class="muted"/>
+<polygon points="240,420 450,315 682,430 470,530" fill="#cedde9"/>
+<polygon points="470,530 682,430 682,590 470,690" fill="#b2c8d9"/>
+<polygon points="240,420 470,530 470,690 240,580" fill="#dbe9f4"/>
+<rect x="470" y="353" width="120" height="58" fill="#8ec3f4" opacity="0.95"/>
+<rect x="526" y="504" width="85" height="98" fill="#7eb3e3" opacity="0.96"/>
+<rect x="312" y="476" width="58" height="116" fill="#99c7f0" opacity="0.88"/>
+<path d="M274 448 C360 470, 430 500, 542 545 C610 570, 636 568, 731 526" fill="none" class="line"/>
+<circle cx="730" cy="526" r="10" fill="#8cc1f2"/>
+<circle cx="272" cy="448" r="9" fill="#8cc1f2"/>
+<text x="1108" y="252" class="sub">Simulation</text>
+<rect x="1108" y="282" width="300" height="20" rx="10" fill="#d9e9f6"/><rect x="1108" y="282" width="208" height="20" rx="10" fill="url(#accent)"/>
+<text x="1108" y="360" class="sub">Durchsatz / h</text><text x="1312" y="360" class="title" style="font-size:40px">148</text>
+<text x="1108" y="470" class="sub">Engpass</text><text x="1264" y="470" class="txt" style="font-size:26px">Packstation B</text>
+<text x="1108" y="580" class="sub">Aktive Agenten</text><text x="1310" y="580" class="title" style="font-size:40px">24</text>
+<rect x="120" y="790" width="132" height="32" rx="16" class="chip"/><text x="158" y="811" class="chiptext">3D Layout</text>
+<rect x="268" y="790" width="150" height="32" rx="16" class="chip"/><text x="307" y="811" class="chiptext">Pathfinding</text>
+<rect x="434" y="790" width="160" height="32" rx="16" class="chip"/><text x="472" y="811" class="chiptext">Simulation</text>
+</svg>

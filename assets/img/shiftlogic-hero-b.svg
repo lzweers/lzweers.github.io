@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a47"/><stop offset="1" stop-color="#081d32"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6fbff" stop-opacity="0.98"/><stop offset="1" stop-color="#e4eef7" stop-opacity="0.95"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cc1f2"/><stop offset="1" stop-color="#4f93d8"/></linearGradient>
+  <style>
+    .small{font:700 18px/1.2 Arial,sans-serif;letter-spacing:2px;fill:#8ec3f4}.title{font:700 28px/1.2 Arial,sans-serif;fill:#0a2743}.txt{font:500 20px/1.45 Arial,sans-serif;fill:#496277}.num{font:700 13px Arial,sans-serif;fill:#5d88ad}.light{fill:#d7e8f5}.panel{fill:url(#panel);stroke:#bad1e4;stroke-width:2}.line{stroke:#7fb6e9;stroke-width:4;stroke-linecap:round}.muted{fill:#edf5fc;stroke:#bad0e0;stroke-width:2}.chip{fill:#eff6fc;stroke:#bfd3e3;stroke-width:1.5}.chiptext{font:700 13px Arial,sans-serif;fill:#3f607d}.white{fill:#fff}.sub{font:600 16px Arial,sans-serif;fill:#55758e}.gridline{stroke:#c5d6e4;stroke-width:1}</style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<polygon points="1130,0 1600,0 1600,900 900,900" fill="#123c61" opacity="0.28"/>
+<rect x="82" y="62" width="1438" height="776" rx="22" class="panel"/>
+<text x="122" y="123" class="small">SHIFTLOGIC / SCENARIO COMPARISON</text>
+<text x="122" y="165" class="title">Variantenvergleich &amp; Engpässe</text>
+<rect x="122" y="214" width="430" height="552" rx="18" class="muted"/>
+<rect x="582" y="214" width="430" height="552" rx="18" class="muted"/>
+<rect x="1042" y="214" width="418" height="552" rx="18" class="muted"/>
+<text x="150" y="252" class="sub">Szenario A</text><text x="610" y="252" class="sub">Szenario B</text><text x="1070" y="252" class="sub">Risiken</text>
+<rect x="150" y="290" width="370" height="28" rx="9" fill="#dbeaf6"/><rect x="150" y="345" width="370" height="28" rx="9" fill="#dbeaf6"/><rect x="150" y="400" width="370" height="28" rx="9" fill="#dbeaf6"/><rect x="150" y="455" width="370" height="28" rx="9" fill="#dbeaf6"/><rect x="150" y="510" width="370" height="28" rx="9" fill="#dbeaf6"/><rect x="150" y="565" width="370" height="28" rx="9" fill="#dbeaf6"/><rect x="150" y="620" width="370" height="28" rx="9" fill="#dbeaf6"/><rect x="610" y="290" width="260" height="28" rx="9" fill="#8ec3f4"/><rect x="610" y="345" width="300" height="28" rx="9" fill="#8ec3f4"/><rect x="610" y="400" width="340" height="28" rx="9" fill="#8ec3f4"/><rect x="610" y="455" width="260" height="28" rx="9" fill="#8ec3f4"/><rect x="610" y="510" width="300" height="28" rx="9" fill="#8ec3f4"/><rect x="610" y="565" width="340" height="28" rx="9" fill="#8ec3f4"/><rect x="610" y="620" width="260" height="28" rx="9" fill="#8ec3f4"/>
+<circle cx="1148" cy="320" r="48" fill="#dcebf7" stroke="#b7ccdf" stroke-width="2"/><text x="1126" y="332" class="title" style="font-size:42px">12</text>
+<text x="1218" y="322" class="sub">Schichten</text>
+<circle cx="1148" cy="430" r="48" fill="#dcebf7" stroke="#b7ccdf" stroke-width="2"/><text x="1134" y="442" class="title" style="font-size:42px">4</text>
+<text x="1218" y="432" class="sub">Konflikte</text>
+<circle cx="1148" cy="540" r="48" fill="#dcebf7" stroke="#b7ccdf" stroke-width="2"/><text x="1124" y="552" class="title" style="font-size:42px">96%</text>
+<text x="1218" y="542" class="sub">Abdeckung</text>
+<rect x="122" y="792" width="180" height="30" rx="15" class="chip"/><text x="160" y="812" class="chiptext">Shift Rules</text>
+<rect x="318" y="792" width="210" height="30" rx="15" class="chip"/><text x="366" y="812" class="chiptext">Staff Allocation</text>
+<rect x="544" y="792" width="188" height="30" rx="15" class="chip"/><text x="586" y="812" class="chiptext">What-if Analysis</text>
+</svg>
