@@ -1,0 +1,7 @@
+/* ContentForge integration: keep the existing portfolio design and carousel. */
+[data-hero-showcase] .showcase-progress { grid-template-columns: repeat(10,minmax(0,1fr)); }
+.contentforge-case .gallery-figure a:first-child { display:block; }
+.contentforge-case .gallery-figure img { width:100%; height:auto; display:block; }
+.contentforge-case .gallery-figure .editorial-link { display:inline-block; margin-top:10px; color:#245e94; }
+.contentforge-case #demo .detail-actions { margin-top:20px; }
+.contentforge-case #demo .button-primary { background:#17436a; color:#fff; }

@@ -3,8 +3,15 @@
   const hero = document.querySelector(".hero");
   if (!hero || hero.classList.contains("has-free-drift")) return;
   // Motion tuning: pixels per second, independent of the slideshow.
-  const MIN_SPEED = 8;
-  const MAX_SPEED = 16;
+  const DRIFT_SPEED_SCALE = 0.82;
+  const ROTATION_RATE_SCALE = 1.15;
+  const ROTATION_AMPLITUDE_SCALE = 1.15;
+  // v2.10.3: tune only Z rotation, relative to Soft Motion.
+  const OUTER_ROTATION_RATE_SCALE = 0.85;
+  const INNER_ROTATION_RATE_SCALE = 1.15;
+  const INNER_ROTATION_AMPLITUDE_SCALE = 1.12;
+  const MIN_SPEED = 8 * DRIFT_SPEED_SCALE;
+  const MAX_SPEED = 16 * DRIFT_SPEED_SCALE;
   const TURN_RESPONSE = 0.85;
   const random = (min, max) => min + Math.random() * (max - min);
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -19,19 +26,19 @@
   toggle.textContent = "II Hintergrund pausieren";
   toggle.setAttribute("aria-label", "Hintergrundanimation pausieren");
   toggle.title = toggle.getAttribute("aria-label");
-  // Six flat glass sheets and four faceted pieces, clustered at the edges.
-  // Overlapping motion regions create layered glass without crowding the center.
+  // v2.10.1: original motion coordinates and ranges, v2.10 visual material.
+  // Geometry, size and opacity are visual properties and remain unchanged.
   const specs = [
-    { kind: "flat", w: "clamp(310px, 43vw, 744px)", h: "clamp(141px, 19.3vw, 342px)", x: .025, y: .045, opacity: .53, depth: .68, zone: [0, .16, 0, .18], angle: -12, outer: true },
-    { kind: "fold", w: "clamp(328px, 42vw, 750px)", h: "clamp(156px, 21.8vw, 374px)", x: .96, y: .98, opacity: .55, depth: .63, zone: [.83, 1, .82, 1], angle: -9, outer: true },
-    { kind: "shard", w: "clamp(95px, 12vw, 205px)", h: "clamp(45px, 6vw, 100px)", x: .105, y: .13, opacity: .62, depth: 1.12, zone: [0, .24, 0, .25], angle: -18 },
-    { kind: "flatTip", w: "clamp(156px, 24vw, 396px)", h: "clamp(71px, 10vw, 163px)", x: .95, y: .055, opacity: .51, depth: .76, zone: [.78, 1, 0, .18], angle: -8, outer: true },
-    { kind: "flat", w: "clamp(205px, 29.3vw, 498px)", h: "clamp(95px, 13.2vw, 227px)", x: .89, y: .96, opacity: .45, depth: .78, zone: [.76, 1, .84, 1], angle: -22, outer: true },
-    { kind: "flatTip", w: "clamp(85px, 12vw, 205px)", h: "clamp(36px, 5vw, 80px)", x: .17, y: .94, opacity: .57, depth: 1.1, zone: [.04, .38, .82, 1], angle: -15 },
-    { kind: "plane", w: "clamp(76px, 9vw, 155px)", h: "clamp(34px, 4vw, 72px)", x: .47, y: .065, opacity: .67, depth: .9, zone: [.27, .66, 0, .15], angle: -12 },
-    { kind: "flat", w: "clamp(235px, 32vw, 560px)", h: "clamp(100px, 14vw, 250px)", x: .055, y: .98, opacity: .40, depth: .69, zone: [0, .19, .88, 1], angle: 16, outer: true },
-    { kind: "plane", w: "clamp(185px, 25vw, 440px)", h: "clamp(85px, 12vw, 208px)", x: .985, y: .14, opacity: .40, depth: .73, zone: [.88, 1, 0, .27], angle: -25, outer: true },
-    { kind: "flatTip", w: "clamp(145px, 20vw, 350px)", h: "clamp(58px, 8vw, 138px)", x: .095, y: .015, opacity: .36, depth: .83, zone: [0, .22, 0, .13], angle: 8, outer: true }
+    { kind: "flat", w: "clamp(245px, 29vw, 520px)", h: "clamp(106px, 13vw, 235px)", x: .025, y: .045, opacity: .76, depth: .68, zone: [0, .16, 0, .18], angle: -12, outer: true },
+    { kind: "fold", w: "clamp(315px, 40vw, 710px)", h: "clamp(156px, 21vw, 355px)", x: .96, y: .98, opacity: .70, depth: .63, zone: [.83, 1, .82, 1], angle: -9, outer: true },
+    { kind: "shard", w: "clamp(95px, 12vw, 205px)", h: "clamp(45px, 6vw, 100px)", x: .105, y: .13, opacity: .94, depth: 1.12, zone: [0, .24, 0, .25], angle: -18 },
+    { kind: "flatTip", w: "clamp(156px, 24vw, 396px)", h: "clamp(71px, 10vw, 163px)", x: .95, y: .055, opacity: .83, depth: .76, zone: [.78, 1, 0, .18], angle: -8, outer: true },
+    { kind: "flat", w: "clamp(205px, 29.3vw, 498px)", h: "clamp(95px, 13.2vw, 227px)", x: .89, y: .96, opacity: .79, depth: .78, zone: [.76, 1, .84, 1], angle: -22, outer: true },
+    { kind: "shard", w: "clamp(85px, 12vw, 205px)", h: "clamp(36px, 5vw, 88px)", x: .17, y: .94, opacity: .94, depth: 1.1, zone: [.04, .38, .82, 1], angle: -15 },
+    { kind: "plane", w: "clamp(76px, 9vw, 155px)", h: "clamp(34px, 4vw, 72px)", x: .47, y: .065, opacity: .94, depth: .9, zone: [.27, .66, 0, .15], angle: -12 },
+    { kind: "flat", w: "clamp(235px, 32vw, 560px)", h: "clamp(100px, 14vw, 250px)", x: .055, y: .98, opacity: .68, depth: .69, zone: [0, .19, .88, 1], angle: 16, outer: true },
+    { kind: "plane", w: "clamp(185px, 25vw, 440px)", h: "clamp(85px, 12vw, 208px)", x: .985, y: .14, opacity: .19, depth: .73, zone: [.88, 1, 0, .27], angle: -25, outer: true },
+    { kind: "flatTip", w: "clamp(145px, 17vw, 300px)", h: "clamp(50px, 7vw, 114px)", x: .095, y: .015, opacity: .16, depth: .83, zone: [0, .22, 0, .13], angle: 8, outer: true }
   ];
   const geometry = {
     flat: { front: "37,4 204,4 168,106 3,106", edge: "3,106 37,4 204,4", glint: [168,106] },
@@ -40,14 +47,18 @@
     fold: { front: "3,16 184,3 141,61 22,94", side: "22,94 141,61 189,39 159,108", bevel: "184,3 201,14 189,39 141,61", edge: "3,16 184,3 141,61", glint: [141,61] },
     shard: { front: "38,20 199,3 151,76 3,100", side: "3,100 151,76 163,86 13,108", bevel: "199,3 204,13 163,86 151,76", edge: "3,100 38,20 199,3", glint: [38,20] }
   };
-  // Spectral glass: material only. Motion, sizes and positions stay untouched.
+  // Prismatic glass: separate face, bevel, and corner lighting.
   const palettes = {
-    cyan: ["#53d9ff", "#3488d9", "#8f9cff", "#c9f6ff"],
-    violet: ["#7899ff", "#5445b7", "#e37be9", "#d8bbff"],
-    rose: ["#9a8cff", "#733b9a", "#ff8ade", "#ffe0fa"],
-    blue: ["#6ebcff", "#285bba", "#a393ff", "#bceaff"]
+    cyan: ["#25bfff", "#245caa", "#657aff", "#d8f6ff"],
+    violet: ["#657aff", "#39308e", "#9256ff", "#eee5ff"],
+    rose: ["#8860ff", "#57267d", "#b44bfa", "#f5e5ff"],
+    blue: ["#3d9dff", "#244eaa", "#9271ff", "#e0f0ff"]
   };
-  const materialOrder = ["cyan", "cyan", "violet", "rose", "violet", "blue", "violet", "violet", "blue", "cyan"];
+  const materialOrder = ["cyan", "blue", "blue", "rose", "cyan", "blue", "violet", "rose", "blue", "cyan"];
+  // Emerald reflections on selected pieces only; the original blue/violet light
+  // stays on the primary corner. Stable across all three portfolio focuses.
+  const emeraldPieces = new Set([1, 2, 3, 5]);
+  const emerald = { rim: "#28ff9c", glint: "#d8ffec" };
   function makeGlass(kind, i) {
     const g = geometry[kind], id = `hero-prism-${i}`;
     const flat = !g.side;
@@ -56,26 +67,73 @@
     const vertices = g.front.split(" ").map(point => point.split(",").map(Number));
     const corner = vertices.reduce((best, point, j) => Math.hypot(point[0]-gx, point[1]-gy) < best.distance ? {j, distance: Math.hypot(point[0]-gx, point[1]-gy)} : best, {j:0, distance:Infinity}).j;
     const p = vertices[corner], prev = vertices[(corner + vertices.length - 1) % vertices.length], next = vertices[(corner + 1) % vertices.length];
-    const toward = (q, t) => `${p[0]+(q[0]-p[0])*t},${p[1]+(q[1]-p[1])*t}`;
-    const highlight = `${toward(prev,.63)} ${p.join(",")} ${toward(next,.72)}`;
+    const green = emeraldPieces.has(i);
+    const opposite = (corner + 2) % vertices.length;
+    const e = vertices[opposite];
+    const ePrev = vertices[(opposite + vertices.length - 1) % vertices.length];
+    const eNext = vertices[(opposite + 1) % vertices.length];
+    const secondary = green ? emerald.rim : (i === 0 || i === 4 || i === 9 ? cool : warm);
+    const outer = Boolean(specs[i].outer);
+    const pointAlong = (v, q, t) => `${v[0]+(q[0]-v[0])*t},${v[1]+(q[1]-v[1])*t}`;
+    // Elliptical reflections aligned with the actual adjacent edges. The longer
+    // axis follows the crystal, while the shorter axis fades into its face.
+    // This prevents a circular hotspot from reading as a glowing dot.
+    const reflectionMatrix = (v, a, b, long, short) => {
+      let u = [a[0]-v[0], a[1]-v[1]], w = [b[0]-v[0], b[1]-v[1]];
+      if (Math.hypot(...u) < Math.hypot(...w)) [u,w] = [w,u];
+      const scale = (vec,len) => vec.map(n=>n*len/Math.hypot(...vec));
+      u=scale(u,long); w=scale(w,short);
+      return `matrix(${[...u,...w,...v].map(n=>n.toFixed(3)).join(" ")})`;
+    };
+    const primaryMatrix = reflectionMatrix(p,prev,next,outer?107:105,outer?53:58);
+    const secondaryMatrix = reflectionMatrix(e,ePrev,eNext,outer?105:110,outer?56:60);
+    const cornerPath = (v,a,b,t) => `${pointAlong(v,a,t)} ${v.join(",")} ${pointAlong(v,b,t)}`;
+    const highlight = cornerPath(p,prev,next,.70);
+    const emeraldEdge = cornerPath(e,ePrev,eNext,.70);
+    const secondRim = `${id}-${green ? "emerald-rim" : "secondary-rim"}`;
+    // The tinted glass face is independent of the bright rim. Large panes
+    // retain a broad, low-frequency blue/purple wash as in the reference.
+    const faceOpacity = outer ? .52 : .33;
+    // A colored glint instead of a hard white peak. Preserve hue and base glass.
+    const tintGlint = (white, color) => {
+      const channel = (hex, offset) => parseInt(hex.slice(offset, offset + 2), 16);
+      return "#" + [1, 3, 5].map(offset => Math.round(channel(white, offset) * .68 + channel(color, offset) * .32).toString(16).padStart(2, "0")).join("");
+    };
+    const glassLight = (name,matrix,color,white) => `<radialGradient id="${name}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="${matrix}" color-interpolation="sRGB"><stop offset="0" stop-color="${tintGlint(white,color)}" stop-opacity=".76"/><stop offset=".035" stop-color="${tintGlint(white,color)}" stop-opacity=".70"/><stop offset=".12" stop-color="${color}" stop-opacity=".69"/><stop offset=".30" stop-color="${color}" stop-opacity=".39"/><stop offset=".58" stop-color="${color}" stop-opacity=".13"/><stop offset=".83" stop-color="${color}" stop-opacity=".035"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`;
+    const rimLight = (name,matrix,color,white) => `<radialGradient id="${name}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="${matrix}"><stop offset="0" stop-color="${tintGlint(white,color)}" stop-opacity=".82"/><stop offset=".045" stop-color="${tintGlint(white,color)}" stop-opacity=".78"/><stop offset=".18" stop-color="${color}" stop-opacity=".86"/><stop offset=".47" stop-color="${color}" stop-opacity=".53"/><stop offset=".82" stop-color="${color}" stop-opacity=".13"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`;
     return `<svg class="hero-prism" viewBox="0 0 208 112" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
       <defs>
-        <linearGradient id="${id}-front" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="${cool}" stop-opacity=".64"/><stop offset=".37" stop-color="${body}" stop-opacity=".32"/><stop offset=".68" stop-color="#111b35" stop-opacity=".24"/><stop offset="1" stop-color="${warm}" stop-opacity=".38"/></linearGradient>
-        <linearGradient id="${id}-side" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="${cool}" stop-opacity=".5"/><stop offset=".55" stop-color="${body}" stop-opacity=".22"/><stop offset="1" stop-color="${warm}" stop-opacity=".37"/></linearGradient>
-        <linearGradient id="${id}-edge" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="${cool}" stop-opacity=".92"/><stop offset=".39" stop-color="${shine}" stop-opacity=".58"/><stop offset=".63" stop-color="${body}" stop-opacity=".35"/><stop offset="1" stop-color="${warm}" stop-opacity=".98"/></linearGradient>
-        <radialGradient id="${id}-light" gradientUnits="userSpaceOnUse" cx="${gx}" cy="${gy}" r="76"><stop stop-color="${shine}" stop-opacity=".68"/><stop offset=".2" stop-color="${cool}" stop-opacity=".60"/><stop offset=".64" stop-color="${body}" stop-opacity=".16"/><stop offset="1" stop-color="${body}" stop-opacity="0"/></radialGradient>
-        <radialGradient id="${id}-bounce" gradientUnits="userSpaceOnUse" cx="${208-gx}" cy="${112-gy}" r="105"><stop stop-color="${warm}" stop-opacity=".50"/><stop offset=".48" stop-color="${warm}" stop-opacity=".16"/><stop offset="1" stop-color="${warm}" stop-opacity="0"/></radialGradient>
-        <linearGradient id="${id}-rim" gradientUnits="userSpaceOnUse" x1="${p[0]}" y1="${p[1]}" x2="${(prev[0]+next[0])/2}" y2="${(prev[1]+next[1])/2}"><stop stop-color="${shine}" stop-opacity="1"/><stop offset=".38" stop-color="${cool}" stop-opacity=".85"/><stop offset="1" stop-color="${cool}" stop-opacity="0"/></linearGradient>
-        <filter id="${id}-halo" x="-30%" y="-45%" width="160%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.1"/></filter>
+        <linearGradient id="${id}-front" gradientUnits="userSpaceOnUse" x1="${p[0]}" y1="${p[1]}" x2="${e[0]}" y2="${e[1]}"><stop offset="0" stop-color="${cool}" stop-opacity="${faceOpacity}"/><stop offset=".29" stop-color="${body}" stop-opacity="${outer?.43:.31}"/><stop offset=".61" stop-color="#15243c" stop-opacity=".36"/><stop offset="1" stop-color="${green?'#124c39':body}" stop-opacity="${outer?.36:.24}"/></linearGradient>
+        <linearGradient id="${id}-side" gradientUnits="userSpaceOnUse" x1="${p[0]}" y1="${p[1]}" x2="${e[0]}" y2="${e[1]}"><stop offset="0" stop-color="${body}" stop-opacity=".44"/><stop offset=".45" stop-color="#09152b" stop-opacity=".76"/><stop offset="1" stop-color="${secondary}" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="${id}-edge" gradientUnits="userSpaceOnUse" x1="${p[0]}" y1="${p[1]}" x2="${e[0]}" y2="${e[1]}"><stop offset="0" stop-color="${cool}" stop-opacity=".52"/><stop offset=".48" stop-color="${body}" stop-opacity=".23"/><stop offset="1" stop-color="${secondary}" stop-opacity=".48"/></linearGradient>
+        ${glassLight(`${id}-light`,primaryMatrix,cool,shine)}
+        ${glassLight(`${id}-bounce`,secondaryMatrix,secondary,green?emerald.glint:shine)}
+        ${rimLight(`${id}-rim`,primaryMatrix,cool,shine)}
+        ${rimLight(secondRim,secondaryMatrix,secondary,green?emerald.glint:shine)}
+        <filter id="${id}-halo" x="-45%" y="-65%" width="190%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
       </defs>
+      <g class="hero-prism-material">
       <polygon points="${g.front}" fill="url(#${id}-front)"/>
-      ${flat ? "" : `<polygon points="${g.side}" fill="url(#${id}-side)" stroke="${cool}" stroke-opacity=".34" stroke-width=".65" vector-effect="non-scaling-stroke"/>
-      <polygon points="${g.bevel}" fill="url(#${id}-side)" stroke="${warm}" stroke-opacity=".49" stroke-width=".75" vector-effect="non-scaling-stroke"/>`}
-      <polygon points="${g.front}" fill="url(#${id}-light)"/>
-      <polygon points="${g.front}" fill="url(#${id}-bounce)"/>
-      <polygon points="${g.front}" fill="none" stroke="url(#${id}-edge)" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
-      <polyline points="${highlight}" fill="none" stroke="url(#${id}-rim)" stroke-width="4.6" stroke-linejoin="bevel" filter="url(#${id}-halo)"/>
-      <polyline points="${highlight}" fill="none" stroke="url(#${id}-rim)" stroke-width="2.0" stroke-linejoin="bevel" vector-effect="non-scaling-stroke"/>
+      ${flat ? "" : `<polygon points="${g.side}" fill="url(#${id}-side)" stroke="${cool}" stroke-opacity=".18" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+      <polygon points="${g.bevel}" fill="url(#${id}-side)" stroke="${warm}" stroke-opacity=".19" stroke-width=".65" vector-effect="non-scaling-stroke"/>`}
+      <polygon points="${g.front}" fill="none" stroke="url(#${id}-edge)" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="hero-prism-reflection">
+        <polygon class="hero-prism-corner" points="${g.front}" fill="url(#${id}-light)"/>
+        <polygon class="hero-prism-corner" points="${g.front}" fill="url(#${id}-bounce)"/>
+        <g filter="url(#${id}-halo)" opacity=".36">
+          <polyline points="${highlight}" fill="none" stroke="url(#${id}-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="${emeraldEdge}" fill="none" stroke="url(#${secondRim})" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-tip">
+          <polyline points="${highlight}" fill="none" stroke="url(#${id}-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="${emeraldEdge}" fill="none" stroke="url(#${secondRim})" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-core" fill="none" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="${cornerPath(p,prev,next,.045)}" stroke="url(#${id}-rim)" vector-effect="non-scaling-stroke"/>
+          <polyline points="${cornerPath(e,ePrev,eNext,.045)}" stroke="url(#${secondRim})" vector-effect="non-scaling-stroke"/>
+        </g>
+      </g>
     </svg>`;
   }
   let width = 0, height = 0, frame = null, last = 0;
@@ -84,22 +142,24 @@
     const node = document.createElement("div");
     node.className = "hero-drift-shape";
     node.dataset.dimension = geometry[spec.kind].side ? "3d" : "2d";
+    node.dataset.prismDepth = spec.outer ? "outer" : "foreground";
+    if (i >= 8) node.dataset.prismDepth = "ambient";
     node.style.setProperty("--drift-width", spec.w);
     node.style.setProperty("--drift-height", spec.h);
     node.style.setProperty("--drift-opacity", spec.opacity);
     node.innerHTML = makeGlass(spec.kind, i);
     layer.append(node);
-    const spatial = node.dataset.dimension === "3d";
+    const reflection = node.querySelector(".hero-prism-reflection");
+    const spatial = i !== 5 && node.dataset.dimension === "3d"; // Original sixth piece had 2D motion.
     const outer = Boolean(spec.outer);
     // Independent smooth oscillations; larger outer pieces rotate more slowly.
-    return { node, spec, x: 0, y: 0, vx: 0, vy: 0,
+    return { node, reflection, spatial, spec, x: 0, y: 0, vx: 0, vy: 0,
       phase: random(0, Math.PI * 2), rotationPhase: random(0, Math.PI * 2),
-      rotationRate: random(outer ? .12 : .16, outer ? .19 : .25),
-      rotationAmplitude: spatial ? random(7, 10) : random(4, 7),
+      rotationRate: random(outer ? .12 : .16, outer ? .19 : .25) * ROTATION_RATE_SCALE * (outer ? OUTER_ROTATION_RATE_SCALE : INNER_ROTATION_RATE_SCALE),
+      rotationAmplitude: (spatial ? random(7, 10) : random(4, 7)) * ROTATION_AMPLITUDE_SCALE * (outer ? 1 : INNER_ROTATION_AMPLITUDE_SCALE),
       tiltRate: random(.11, .19), speed: random(MIN_SPEED, MAX_SPEED), tx: 0, ty: 0 };
   });
-  // Random destinations mostly stay in each object's edge region.
-  // Regions overlap by design; there is no collision avoidance.
+  // Original overlapping edge regions; no collision avoidance.
   function pickTarget(s) {
     const [xmin, xmax, ymin, ymax] = s.spec.zone;
     let tx, ty;
@@ -112,9 +172,11 @@
     // Retain individual speed and rotation phase across each trip.
   }
   function draw(s) {
+    // The existing motion clock also drives a restrained reflection shift.
+    s.reflection.setAttribute("opacity", (.95 + .05 * Math.sin(s.phase)).toFixed(3));
     const angle = s.spec.angle + Math.sin(s.rotationPhase) * s.rotationAmplitude;
     s.node.style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0) translate(-50%, -50%) rotate(${angle.toFixed(2)}deg)`;
-    s.node.firstElementChild.style.transform = s.node.dataset.dimension === "3d"
+    s.node.firstElementChild.style.transform = s.spatial
       ? `perspective(900px) rotateX(${(Math.sin(s.phase) * 11).toFixed(2)}deg) rotateY(${(Math.cos(s.phase * .8) * 14).toFixed(2)}deg)`
       : "none";
   }

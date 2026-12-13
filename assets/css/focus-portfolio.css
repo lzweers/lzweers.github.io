@@ -1,0 +1,418 @@
+/* Portfolio 2.1 — homepage only. Shared case studies keep their own visual system. */
+.focus-portfolio {
+  --focus-accent:#55f2d4;
+  --focus-soft:#b0ffed;
+  --focus-deep:#075a55;
+  --focus-glow:#24e5c34a;
+  --focus-ink:#081c28;
+  background:#091a2b;
+}
+.focus-portfolio[data-focus="web"] { --focus-accent:#59dafa;--focus-soft:#b7f1ff;--focus-deep:#0b4b69;--focus-glow:#32bfe84a; }
+.focus-portfolio[data-focus="interactive"] { --focus-accent:#c49bff;--focus-soft:#e7d2ff;--focus-deep:#38235f;--focus-glow:#a76aff50; }
+.focus-portfolio .container { --max: 1480px; }
+.focus-portfolio:has(.spectral-expertise) .nav-link::after { background:var(--focus-accent);box-shadow:0 0 10px var(--focus-glow); }
+.focus-portfolio main:has(> .spectral-expertise) > .hero {
+  background:radial-gradient(ellipse at 2% 5%,#24e5c34a,transparent 30%),radial-gradient(ellipse at 20% 100%,#54307650,transparent 35%),radial-gradient(ellipse at 100% 100%,#24e5c34a,transparent 32%),linear-gradient(112deg,#0b2035,#0b1425 57%,#091d30);
+  min-height:0;
+}
+.focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {
+  min-height:0;padding-block:clamp(35px,4vw,70px);gap:clamp(28px,4vw,75px);grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+}
+.focus-portfolio main:has(> .spectral-expertise) > .hero .hero-visual {max-width:none;justify-self:stretch;}
+.focus-portfolio main:has(> .spectral-expertise) > .hero .hero-heading {font-size:clamp(33px,3.55vw,59px);line-height:1.07;letter-spacing:-.05em;overflow-wrap:normal;}
+.focus-portfolio main:has(> .spectral-expertise) > .hero .hero-heading em {color:var(--focus-soft);background:linear-gradient(115deg,var(--focus-soft),var(--focus-accent));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.focus-portfolio .hero .eyebrow-line,.focus-portfolio .projects-section .eyebrow-line {background:var(--focus-accent);box-shadow:0 0 11px var(--focus-glow);}
+.focus-portfolio main:has(> .spectral-expertise) > .hero .hero-actions .button-primary {color:#052b2a;}
+.focus-portfolio main:has(> .spectral-expertise) > .hero .hero-actions .button-primary::before,.focus-portfolio main:has(> .spectral-expertise) > .hero .hero-actions .button-primary:hover::before {background:linear-gradient(110deg,var(--focus-soft),var(--focus-accent));border-color:var(--focus-soft);border-radius:3px;box-shadow:0 0 16px var(--focus-glow);}
+.focus-portfolio main:has(> .spectral-expertise) > .hero .hero-actions .button-outline::before {border-radius:3px;}
+.focus-portfolio .hero .showcase-stage .demo-frame,.focus-portfolio .hero.has-free-drift .showcase-stage .demo-frame {background:var(--focus-accent);clip-path:none;transform:none;border-radius:15px;box-shadow:0 0 20px var(--focus-glow);padding:0;}
+.focus-portfolio .hero .showcase-stage .showcase-screen {clip-path:none;border-radius:13px;inset:1.5px;transform:none;}
+.focus-portfolio .hero .showcase-slide img {transform:none;}
+.focus-portfolio .hero .showcase-stage {filter:none;}
+.focus-portfolio [data-hero-showcase] .showcase-arrow {border-color:var(--focus-accent);box-shadow:0 0 10px var(--focus-glow);width:44px;height:44px;}
+.focus-portfolio [data-hero-showcase] .showcase-arrow:hover,.focus-portfolio [data-hero-showcase] .showcase-play:hover {background:#16424c;border-color:var(--focus-soft);}
+.focus-portfolio .preview-top i,.focus-portfolio [data-hero-showcase] .showcase-progress button[aria-current=true] span {background:var(--focus-accent);box-shadow:0 0 9px var(--focus-glow);}
+.focus-portfolio [data-hero-showcase] .preview-bottom a {border-color:var(--focus-accent);}
+/* Frosted navigation strip: preserve the angled identity, keep text upright. */
+.focus-portfolio .spectral-expertise {background:linear-gradient(115deg,#dceafc,#eef5fc 47%,#d1e4f9);border-block:1px solid #c8dff5;position:relative;overflow:visible;z-index:2;}
+.focus-portfolio .spectral-expertise .expertise-grid {display:grid;grid-template-columns:minmax(115px,.48fr) 44px repeat(3,minmax(0,1fr)) 44px;gap:12px;align-items:center;padding-block:23px;margin-inline:auto;}
+.focus-portfolio .focus-heading .eyebrow {color:#365475;font-size:10px;margin:0 0 5px;}
+.focus-portfolio .focus-heading h2 {font-size:clamp(19px,1.6vw,27px);line-height:1.15;letter-spacing:-.035em;margin:0;color:#10273c;}
+.focus-portfolio .focus-arrow {width:44px;height:44px;border:1px solid #728fa9;border-radius:5px;background:#ffffff65;color:#173653;cursor:pointer;font:inherit;font-size:28px;line-height:1;}
+.focus-portfolio .focus-arrow:hover {background:#fff;}
+.focus-portfolio .spectral-expertise .spectral-skill {margin:0 10px;min-height:77px;padding:12px 10px;overflow:visible;cursor:pointer;isolation:isolate;}
+.focus-portfolio .spectral-expertise .spectral-skill::before {transform:skewX(-19deg);border-radius:5px;box-shadow:inset 0 1px 0 #fff8;}
+.focus-portfolio .spectral-expertise .spectral-skill::after {transform:skewX(-19deg);border-radius:5px;}
+.focus-portfolio .spectral-expertise .spectral-skill-body {gap:8px;align-items:center;}
+.focus-portfolio .spectral-expertise .spectral-skill-copy {padding-left:6px;min-width:0;}
+.focus-portfolio .spectral-expertise .spectral-skill h3 {font-size:clamp(13px,1.09vw,17px);line-height:1.25;color:#10273c;}
+.focus-portfolio .spectral-expertise .spectral-skill p {font-size:clamp(10px,.8vw,12px);line-height:1.35;color:#34546c;}
+.focus-portfolio .spectral-expertise .spectral-skill .skill-icon {width:32px;height:32px;flex-basis:32px;}
+.focus-portfolio .spectral-expertise .spectral-skill.is-selected::before,.focus-portfolio .spectral-expertise .spectral-skill.is-selected:hover::before {background:linear-gradient(125deg,#0b343e,var(--focus-deep));border:1.5px solid var(--focus-accent);box-shadow:0 0 19px var(--focus-glow),inset 0 0 13px var(--focus-glow);}
+.focus-portfolio .spectral-expertise .spectral-skill.is-selected::after {opacity:0;}
+.focus-portfolio .spectral-expertise .spectral-skill.is-selected h3 {color:#fff;}
+.focus-portfolio .spectral-expertise .spectral-skill.is-selected p {color:#d7f0f3;}
+.focus-portfolio .spectral-expertise .spectral-skill.is-selected .skill-icon {background:#ffffff16;border-color:#ffffff30;box-shadow:none;color:var(--focus-soft);}
+.focus-portfolio .spectral-expertise .spectral-skill.is-selected .spectral-skill-copy {border-color:#ffffff32;}
+.focus-portfolio .focus-choice {position:absolute;inset:0;z-index:4;border:0;background:transparent;cursor:pointer;}
+.focus-portfolio .focus-check {display:none;position:absolute;right:-3px;top:-9px;border-radius:50%;width:21px;height:21px;align-items:center;justify-content:center;background:var(--focus-soft);color:#082e2a;font-weight:800;font-size:13px;box-shadow:0 0 8px var(--focus-glow);}
+.focus-portfolio .focus-choice[aria-pressed=true] .focus-check {display:flex;}
+.focus-portfolio .focus-choice:focus-visible,.focus-portfolio .focus-arrow:focus-visible {outline:3px solid #135b84;outline-offset:5px;}
+/* Dedicated showcases stay spacious, never reduced to thumbnails. */
+.focus-portfolio .projects-section {background:radial-gradient(ellipse at 0% 12%,#13506b4d,transparent 40%),radial-gradient(ellipse at 100% 20%,#49407338,transparent 40%),#0a1a2b;padding-block:clamp(42px,4vw,68px);color:#edf7ff;}
+.focus-portfolio .projects-section::before {background:linear-gradient(135deg,#3b7c9a15,#9a79c41a);}
+.focus-portfolio .projects-section .projects-side {display:flex;align-items:flex-end;flex-wrap:wrap;gap:14px 22px;}
+.focus-portfolio .projects-side>div {flex:1 1 540px;}
+.focus-portfolio .projects-section .projects-side h2 {color:#f2f7ff;font-size:clamp(28px,3vw,46px);}
+.focus-portfolio .projects-section .projects-side .eyebrow,.focus-portfolio .projects-section .section-description {color:#bad0e0;}
+.focus-portfolio .projects-section .projects-side .title-period {color:var(--focus-accent);}
+.focus-portfolio .projects-side>.editorial-link {color:var(--focus-soft);border-color:var(--focus-accent);}
+.focus-portfolio .focus-all {border:1px solid #7298ac;background:#143147;color:#edf7ff;border-radius:4px;padding:10px 13px;min-height:44px;font:inherit;font-size:13px;cursor:pointer;}
+.focus-portfolio .focus-all:hover {border-color:var(--focus-accent);}
+.focus-portfolio .projects-section .project-cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+.focus-portfolio .projects-section .project-card {--card-accent:var(--focus-accent);--card-halo:var(--focus-glow);border-radius:11px;background:linear-gradient(140deg,#123346,#101f31 60%,#21263f);border-color:#547e94;box-shadow:none;overflow:hidden;}
+.focus-portfolio[data-show-all="true"] .projects-section .shiftlogic-feature {--card-accent:#c2a8ef;border-color:#8f78ab;}
+.focus-portfolio[data-show-all="true"] .projects-section .flagship-card:nth-child(2) {--card-accent:#77d9b4;border-color:#438d7f;}
+.focus-portfolio[data-show-all="true"] .projects-section #contentforge {--card-accent:#83cfff;border-color:#659abf;}
+.focus-portfolio .projects-section .flagship-card {grid-column:1/-1;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height:0;}
+.focus-portfolio .projects-section .flagship-copy {padding:clamp(24px,3vw,48px);}
+.focus-portfolio .projects-section .flagship-copy h3 {font-size:clamp(34px,3.7vw,60px);}
+.focus-portfolio .projects-section .spectral-product-visual {padding:clamp(20px,2.5vw,36px);}
+.focus-portfolio .projects-section .spectral-product-visual .product-screen {transform:none;border-radius:6px;background:var(--card-accent);margin:0;}
+.focus-portfolio .projects-section .product-screen img,.focus-portfolio .projects-section .product-screen:hover img {transform:none;object-fit:contain;}
+.focus-portfolio .projects-section .flagship-actions .editorial-link:first-child {background:linear-gradient(115deg,var(--focus-soft),var(--focus-accent));color:#092b31;border-color:var(--focus-accent);}
+.focus-portfolio .projects-section .project-cards>.concept-card {grid-column:span 1;display:flex;}
+.focus-portfolio .projects-section .concept-art {aspect-ratio:16/9;min-height:0;border-bottom:1px solid #547e94;}
+.focus-portfolio .projects-section .concept-art img {object-fit:contain;}
+.focus-portfolio .projects-section .focus-editorial .concept-copy {gap:12px;}
+.focus-portfolio .projects-section .focus-editorial .editorial-link {margin-top:auto;}
+.focus-portfolio .projects-section .project-card[hidden],.focus-portfolio [data-hero-jump][hidden] {display:none!important;}
+.focus-portfolio .stack-section .stack-tab[aria-selected=true] {border-left-color:var(--focus-accent);}
+@media (max-width:1200px) {
+  .focus-portfolio .spectral-expertise .expertise-grid {grid-template-columns:44px repeat(3,minmax(0,1fr)) 44px;gap:10px;}
+  .focus-portfolio .focus-heading {grid-column:1/-1;display:flex;align-items:center;gap:12px;}
+  .focus-portfolio .focus-heading .eyebrow {margin:0;}
+}
+@media (max-width:900px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {grid-template-columns:1fr;padding-block:32px 38px;}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-heading {font-size:clamp(32px,5.5vw,48px);}
+  .focus-portfolio .spectral-expertise .expertise-grid {gap:8px;padding-block:17px;}
+  .focus-portfolio .spectral-expertise .spectral-skill {margin-inline:8px;padding:10px 5px;}
+  .focus-portfolio .spectral-expertise .spectral-skill-body {flex-direction:column;text-align:center;gap:5px;}
+  .focus-portfolio .spectral-expertise .spectral-skill-copy {padding:0;border:0;}
+  .focus-portfolio .spectral-expertise .spectral-skill p {display:none;}
+  .focus-portfolio .projects-section .flagship-card {grid-template-columns:1fr;}
+  .focus-portfolio .projects-section .spectral-product-visual {border-left:0;border-top:1px solid #547e9466;}
+}
+@media (max-width:600px) {
+  .focus-portfolio .spectral-expertise .expertise-grid {grid-template-columns:38px minmax(0,1fr) 38px;gap:10px;}
+  .focus-portfolio .spectral-expertise .spectral-skill {grid-column:2;min-height:60px;margin-inline:10px;}
+  .focus-portfolio .spectral-expertise .spectral-skill-body {flex-direction:row;text-align:left;}
+  .focus-portfolio .spectral-expertise .spectral-skill p {display:block;}
+  .focus-portfolio .focus-arrow {width:38px;min-height:44px;grid-row:3;}
+  .focus-portfolio .focus-arrow[data-focus-step="-1"] {grid-column:1;}
+  .focus-portfolio .focus-arrow[data-focus-step="1"] {grid-column:3;}
+  .focus-portfolio .spectral-expertise .spectral-skill[data-focus-card="software"] {grid-row:2;}
+  .focus-portfolio .spectral-expertise .spectral-skill[data-focus-card="web"] {grid-row:3;}
+  .focus-portfolio .spectral-expertise .spectral-skill[data-focus-card="interactive"] {grid-row:4;}
+  .focus-portfolio .spectral-expertise .spectral-skill::before,.focus-portfolio .spectral-expertise .spectral-skill::after {transform:skewX(-12deg);}
+  .focus-portfolio .projects-section .project-cards {grid-template-columns:1fr;}
+  .focus-portfolio .projects-section .projects-side {align-items:flex-start;}
+  .focus-portfolio .projects-section .projects-side>div {flex-basis:100%;}
+  .focus-portfolio .hero-actions .button {white-space:normal;}
+  .focus-portfolio [data-hero-showcase] .preview-top {font-size:9px;letter-spacing:.035em;}
+  .focus-portfolio [data-hero-showcase] .preview-bottom {flex-wrap:wrap;}
+  .focus-portfolio [data-hero-showcase] .showcase-arrow {width:40px;height:44px;}
+}
+@media(prefers-reduced-motion:reduce){.focus-portfolio *, .focus-portfolio *::before,.focus-portfolio *::after {scroll-behavior:auto!important;transition:none!important;}}
+/* Confine decorative facets without clipping the actual navigation controls. */
+.focus-portfolio .spectral-expertise {overflow:clip;}
+@media (min-width:901px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {padding-block:clamp(28px,2.7vw,50px);}
+}
+@media (min-width:901px) {
+  .focus-portfolio:is([data-focus="software"],[data-focus="web"])[data-show-all="false"] .projects-section .project-cards>.concept-card:not([hidden]) {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;}
+  .focus-portfolio:is([data-focus="software"],[data-focus="web"])[data-show-all="false"] .projects-section .project-cards>.concept-card .concept-copy {justify-content:center;padding:clamp(24px,3vw,48px);}
+  .focus-portfolio:is([data-focus="software"],[data-focus="web"])[data-show-all="false"] .projects-section .project-cards>.concept-card .concept-art {border-bottom:0;border-right:1px solid #547e94;}
+}
+
+/* v2.1 — large spectral navigation; the header retains its mint identity.
+   Hero and content inherit the selected discipline (v2.3). */
+.focus-portfolio .site-header {
+  --focus-accent:#55f2d4; --focus-soft:#b0ffed; --focus-deep:#075a55; --focus-glow:#24e5c34a;
+}
+.focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {
+  width:min(calc(100% - 2*var(--edge)),1560px);
+  min-height:clamp(490px,60svh,650px);
+  padding-block:clamp(38px,3.3vw,60px);
+  grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);
+  gap:clamp(26px,3.8vw,66px);
+}
+.focus-portfolio main:has(> .spectral-expertise) > .hero .hero-visual {width:100%;max-width:none;}
+.focus-portfolio .hero .showcase-stage .demo-frame {aspect-ratio:16/9;}
+@media (min-width:901px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-heading {font-size:clamp(35px,3.3vw,58px);}
+}
+.focus-portfolio .hero .showcase-slide img {object-fit:contain;}
+.focus-portfolio .spectral-expertise {
+  background:radial-gradient(ellipse at 0% 50%,#118b8230,transparent 42%),radial-gradient(ellipse at 100% 100%,var(--focus-glow),transparent 58%),linear-gradient(120deg,#0b2637,#101a32 67%,#102b43);
+  border-block:1px solid #6c98b84a; color:#f4f8ff;
+}
+.focus-portfolio .spectral-expertise::before,.focus-portfolio .spectral-expertise::after {
+  background:linear-gradient(140deg,var(--focus-glow),#20395115); width:clamp(180px,30vw,580px); height:140%;
+}
+.focus-portfolio .spectral-expertise .expertise-grid {
+  width:min(calc(100% - 48px),1640px); max-width:none;
+  grid-template-columns:42px repeat(3,minmax(0,1fr)) 42px;
+  gap:12px; padding-block:24px 33px;
+}
+.focus-portfolio .focus-heading {grid-column:1/-1;display:grid;justify-items:center;gap:4px;text-align:center;margin:0 0 7px;}
+.focus-portfolio .focus-heading .eyebrow {color:#b4d7e8;letter-spacing:.2em;font-size:10px;margin:0;}
+.focus-portfolio .focus-heading .eyebrow-line {display:none;}
+.focus-portfolio .focus-heading h2 {display:flex;align-items:center;gap:18px;color:#f5f8ff;font-size:clamp(28px,2.7vw,42px);line-height:1.12;}
+.focus-portfolio .focus-heading h2::before,.focus-portfolio .focus-heading h2::after {content:"";width:clamp(24px,4vw,64px);height:3px;border-radius:4px;background:linear-gradient(90deg,#65dbe4,var(--focus-accent));}
+.focus-portfolio .focus-subtitle {color:#cadce9;font-size:14px;line-height:1.4;margin:0;}
+.focus-portfolio .focus-arrow {width:42px;height:44px;align-self:center;background:#0d2438;color:#dceffc;border-color:#7899b680;}
+.focus-portfolio .focus-arrow:hover {background:#23435b;border-color:var(--focus-accent);}
+.focus-portfolio .spectral-expertise .spectral-skill {
+  --tile-accent:#54edc0;--tile-base:#06483e;--tile-light:#0a8c70;--tile-glow:#34efad50;
+  align-self:stretch;min-height:clamp(112px,9vw,150px);margin:0 15px;padding:20px 17px;justify-content:center;gap:10px;
+}
+.focus-portfolio .spectral-expertise .spectral-skill--web {--tile-accent:#5cddfa;--tile-base:#083c57;--tile-light:#097c9e;--tile-glow:#26cfff50;}
+.focus-portfolio .spectral-expertise .spectral-skill--interactive {--tile-accent:#c59aff;--tile-base:#322450;--tile-light:#7546bd;--tile-glow:#ad63ff65;}
+.focus-portfolio .spectral-expertise .spectral-skill::before {
+  transform:skewX(-19deg);border-radius:1px;
+  background:linear-gradient(135deg,var(--tile-light),var(--tile-base) 51%,#0d2538);
+  border:1px solid var(--tile-accent);box-shadow:inset 0 0 24px var(--tile-glow),0 0 14px #0003;
+}
+.focus-portfolio .spectral-expertise .spectral-skill::after {
+  transform:skewX(-19deg);border-radius:1px;opacity:.65;background:linear-gradient(135deg,transparent,var(--tile-glow));
+}
+.focus-portfolio .spectral-expertise .spectral-skill.is-selected::before,.focus-portfolio .spectral-expertise .spectral-skill.is-selected:hover::before {
+  background:linear-gradient(130deg,var(--tile-light),var(--tile-base) 53%,var(--tile-light));
+  border:2px solid var(--tile-accent);box-shadow:0 0 26px var(--tile-glow),inset 0 0 28px var(--tile-glow),0 0 6px var(--tile-accent);
+}
+.focus-portfolio .spectral-expertise .spectral-skill:not(.is-selected):is(:hover,:focus-within)::before {box-shadow:0 0 15px var(--tile-glow),inset 0 0 22px var(--tile-glow);border-color:var(--tile-accent);}
+.focus-portfolio .spectral-expertise .spectral-skill-body {gap:12px;padding-right:24px;align-items:center;}
+.focus-portfolio .spectral-expertise .spectral-skill-copy {padding-left:12px;border-color:#ffffff40;}
+.focus-portfolio .spectral-expertise .spectral-skill h3 {color:#fff;font-size:clamp(20px,2vw,34px);line-height:1.06;letter-spacing:-.04em;margin:0 0 7px;}
+.focus-portfolio .spectral-expertise .spectral-skill p {color:#dbeaf6;font-size:clamp(11px,.93vw,14px);line-height:1.4;}
+.focus-portfolio .spectral-expertise .spectral-skill .skill-icon {width:clamp(42px,4vw,61px);height:clamp(42px,4vw,61px);flex-basis:clamp(42px,4vw,61px);background:#ffffff0b;border:1px solid #ffffff3d;color:#eefaff;box-shadow:inset 0 0 12px var(--tile-glow);}
+.focus-portfolio .spectral-expertise .spectral-skill .skill-icon svg {width:65%;height:65%;}
+.focus-portfolio .focus-choice::after {content:none;}
+.focus-portfolio .focus-choice[aria-pressed=true]::after {display:none;}
+.focus-portfolio .focus-check {right:2px;top:13px;width:25px;height:25px;background:#f4f8ff;color:var(--tile-base);box-shadow:0 0 14px var(--tile-glow);font-size:15px;}
+.focus-portfolio .focus-choice:focus-visible,.focus-portfolio .focus-arrow:focus-visible {outline-color:#fff;outline-offset:3px;}
+.focus-portfolio .spectral-expertise .spectral-skill-link {color:#edf7ff;}
+/* Keep full-size product showcases; use paired editorial cards for the 3D area. */
+.focus-portfolio .projects-section {
+  background:radial-gradient(ellipse at 100% 0%,var(--focus-glow),transparent 48%),radial-gradient(ellipse at 0% 48%,#13405d50,transparent 42%),linear-gradient(125deg,#0b2436,#101b31 60%,#0a1a2b);
+  padding-block:clamp(30px,3.2vw,58px);
+}
+.focus-portfolio .projects-section::before {background:linear-gradient(135deg,transparent,var(--focus-glow));}
+.focus-portfolio[data-show-all="false"] .projects-section .project-card {
+  --card-accent:var(--focus-accent);--card-halo:var(--focus-glow);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--focus-deep) 36%,#102437),#111c30 72%);
+  border-color:color-mix(in srgb,var(--focus-accent) 52%,#26364f);
+}
+.focus-portfolio[data-show-all="false"] .projects-section .project-card:is(:hover,:focus-within) {border-color:var(--focus-accent);}
+.focus-portfolio .projects-section .project-card .project-kicker,.focus-portfolio .projects-section .project-card .concept-meta {color:var(--focus-soft);}
+.focus-portfolio .projects-section .project-card .tech-tags span {border-color:color-mix(in srgb,var(--focus-accent) 24%,#33455a);}
+.focus-portfolio .projects-section .project-card .concept-art {border-color:color-mix(in srgb,var(--focus-accent) 35%,#26364f);}
+.focus-portfolio .focus-all {background:color-mix(in srgb,var(--focus-deep) 35%,#13283d);border-color:var(--focus-glow);color:var(--focus-soft);}
+.focus-portfolio .stack-section {background:radial-gradient(ellipse at 100% 100%,var(--focus-glow),transparent 50%),linear-gradient(120deg,#0c2234,#111b2d);}
+.focus-portfolio .stack-section .stack-tab[aria-selected=true] {border-left-color:var(--focus-accent);background:linear-gradient(100deg,var(--focus-glow),#17334c55);}
+.focus-portfolio .stack-section .stack-content {border-color:var(--focus-glow);}
+@media (min-width:1200px) {
+  .focus-portfolio[data-focus="interactive"][data-show-all="false"] .projects-section .project-cards>.concept-card:not([hidden]) {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;}
+  .focus-portfolio[data-focus="interactive"][data-show-all="false"] .projects-section .concept-art {aspect-ratio:auto;min-height:235px;display:grid;align-items:center;border-bottom:0;border-right:1px solid var(--focus-glow);}
+  .focus-portfolio[data-focus="interactive"][data-show-all="false"] .projects-section .concept-art img {width:100%;height:auto;}
+  .focus-portfolio[data-focus="interactive"][data-show-all="false"] .projects-section .concept-copy {padding:22px;gap:8px;}
+  .focus-portfolio[data-focus="interactive"][data-show-all="false"] .projects-section .concept-copy h3 {font-size:clamp(25px,2.2vw,36px);margin-bottom:4px;}
+}
+@media (max-width:1100px) {
+  .focus-portfolio .spectral-expertise .expertise-grid {width:calc(100% - 36px);gap:8px;}
+  .focus-portfolio .spectral-expertise .spectral-skill {margin-inline:10px;padding:16px 10px;}
+  .focus-portfolio .spectral-expertise .spectral-skill::before,.focus-portfolio .spectral-expertise .spectral-skill::after {transform:skewX(-12deg);}
+  .focus-portfolio .spectral-expertise .spectral-skill-body {gap:8px;padding-right:14px;}
+  .focus-portfolio .spectral-expertise .spectral-skill-copy {padding-left:7px;}
+  .focus-portfolio .spectral-expertise .spectral-skill .skill-icon {width:38px;height:38px;flex-basis:38px;}
+  .focus-portfolio .spectral-expertise .spectral-skill h3 {font-size:clamp(17px,2vw,23px);}
+}
+@media (max-width:900px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {grid-template-columns:1fr;min-height:0;padding-block:38px 48px;}
+  .focus-portfolio .spectral-expertise .spectral-skill-body {flex-direction:column;text-align:center;padding:0 10px;}
+  .focus-portfolio .spectral-expertise .spectral-skill-copy {padding:0;border:0;}
+  .focus-portfolio .spectral-expertise .spectral-skill p {display:block;font-size:11px;}
+  .focus-portfolio .focus-choice::after {display:none;}
+  .focus-portfolio .focus-check {width:20px;height:20px;top:7px;right:0;font-size:12px;}
+}
+@media (max-width:600px) {
+  .focus-portfolio .spectral-expertise .expertise-grid {grid-template-columns:36px minmax(0,1fr) 36px;width:calc(100% - 24px);gap:12px 5px;padding-block:24px 29px;}
+  .focus-portfolio .focus-arrow {width:36px;}
+  .focus-portfolio .spectral-expertise .spectral-skill {min-height:92px;margin-inline:8px;padding:13px 10px;}
+  .focus-portfolio .spectral-expertise .spectral-skill-body {flex-direction:row;text-align:left;gap:9px;padding-right:12px;}
+  .focus-portfolio .spectral-expertise .spectral-skill h3 {font-size:20px;}
+  .focus-portfolio .spectral-expertise .spectral-skill p {font-size:11px;}
+  .focus-portfolio .focus-title-break {display:none;}
+  .focus-portfolio .focus-heading h2 {gap:12px;}
+  .focus-portfolio .focus-check {right:1px;top:5px;}
+}
+
+/* With JavaScript disabled, the three existing project links remain usable. */
+.focus-portfolio .expertise-grid:not(:has(.focus-choice:not([hidden]))) {grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:600px) {
+  .focus-portfolio .expertise-grid:not(:has(.focus-choice:not([hidden]))) {grid-template-columns:minmax(0,1fr);}
+  .focus-portfolio .expertise-grid:not(:has(.focus-choice:not([hidden]))) .spectral-skill {grid-column:1;}
+}
+
+/* v2.2 — Compact Focus. Natural height, no forced viewport cropping. */
+.focus-portfolio .hero .showcase-stage .demo-frame,
+.focus-portfolio .hero.has-free-drift .showcase-stage .demo-frame {
+  aspect-ratio:2.02/1; border-radius:0;
+  clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);box-shadow:none;
+}
+.focus-portfolio .hero .showcase-stage .showcase-screen {
+  inset:1.5px 2px;border-radius:0;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);
+}
+.focus-portfolio .hero .showcase-stage {filter:drop-shadow(0 0 7px var(--focus-glow));}
+/* Keep the actual UI upright and inside the angled frame. */
+.focus-portfolio .hero .showcase-slide img {padding-inline:5%;box-sizing:border-box;}
+.focus-portfolio .spectral-expertise .spectral-skill:has(.focus-choice:not([hidden])):not(.is-selected)::before {
+  background:linear-gradient(135deg,color-mix(in srgb,var(--tile-light) 29%,#1d2c44),color-mix(in srgb,var(--tile-base) 36%,#17273b) 58%,#152337);
+  border-color:color-mix(in srgb,var(--tile-accent) 42%,#54647c);box-shadow:inset 0 1px 0 #ffffff17;
+}
+.focus-portfolio .spectral-expertise .spectral-skill:has(.focus-choice:not([hidden])):not(.is-selected)::after {opacity:.16;}
+.focus-portfolio .spectral-expertise .spectral-skill:has(.focus-choice:not([hidden])):not(.is-selected) h3 {color:#d5dfed;}
+.focus-portfolio .spectral-expertise .spectral-skill:has(.focus-choice:not([hidden])):not(.is-selected) p {color:#b7c8db;}
+.focus-portfolio .spectral-expertise .spectral-skill:has(.focus-choice:not([hidden])):not(.is-selected) .skill-icon {color:#b8cce1;box-shadow:none;background:#ffffff09;border-color:#ffffff26;}
+.focus-portfolio .spectral-expertise .spectral-skill:has(.focus-choice:not([hidden])):not(.is-selected):is(:hover,:focus-within)::before {border-color:var(--tile-accent);}
+@media (min-width:901px) {
+  .focus-portfolio .site-header {height:66px;}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {width:min(calc(100% - 2*var(--edge)),1480px);min-height:0;padding-block:clamp(22px,3vh,36px);gap:clamp(24px,3vw,52px);}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-visual {max-width:min(100%,max(400px,calc((100svh - 405px)*2.02)));justify-self:end;}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-heading {font-size:clamp(32px,min(3.1vw,5.8vh),52px);}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-copy .eyebrow {margin-bottom:14px;}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-description {font-size:clamp(15px,1.15vw,18px);line-height:1.5;max-width:570px;margin-block:15px 20px;}
+  .focus-portfolio .hero .hero-actions {gap:14px;}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-actions .button {min-height:44px;padding-inline:19px;}
+  .focus-portfolio .hero .preview-top {padding-bottom:8px;}
+  .focus-portfolio .hero .showcase-transport {padding-top:5px;}
+  .focus-portfolio .hero [data-hero-showcase] .preview-bottom {padding-top:5px;}
+  .focus-portfolio .spectral-expertise .expertise-grid {gap:10px;padding-block:14px 22px;}
+  .focus-portfolio .focus-heading {gap:3px;margin:0 0 3px;}
+  .focus-portfolio .focus-heading h2 {font-size:clamp(27px,2.35vw,37px);}
+  .focus-portfolio .spectral-expertise .spectral-skill {min-height:clamp(100px,7.6vw,124px);padding-block:14px;}
+  .focus-portfolio .spectral-expertise .spectral-skill-body {padding-right:12px;}
+  .focus-portfolio .spectral-expertise .spectral-skill h3 {font-size:clamp(20px,1.85vw,30px);}
+  .focus-portfolio .projects-section {padding-block:clamp(22px,2.2vw,38px);}
+}
+@media (min-width:1101px) {
+  .focus-portfolio .projects-section .projects-side {display:grid;grid-template-columns:1fr minmax(0,3fr) 1fr;gap:6px 20px;align-items:center;margin-bottom:20px;}
+  .focus-portfolio .projects-section .projects-side>div {grid-column:2;grid-row:1/3;text-align:center;min-width:0;}
+  .focus-portfolio .projects-section .projects-side .eyebrow {justify-content:center;margin:0 0 6px;}
+  .focus-portfolio .projects-section .projects-side h2 {font-size:clamp(27px,2.2vw,36px);margin:0 0 6px;}
+  .focus-portfolio .projects-section .projects-side .section-description {margin-inline:auto;font-size:13px;line-height:1.45;}
+  .focus-portfolio .projects-section .projects-side>.editorial-link {grid-column:3;grid-row:1;justify-self:end;}
+  .focus-portfolio .projects-section .projects-side>.focus-all {grid-column:3;grid-row:2;justify-self:end;min-height:44px;}
+}
+@media (min-width:901px) and (max-height:800px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {padding-block:18px 22px;}
+  .focus-portfolio .spectral-expertise .expertise-grid {padding-block:12px 18px;}
+  .focus-portfolio .spectral-expertise .spectral-skill {min-height:96px;padding-block:12px;}
+}
+@media (max-width:600px) {
+  .focus-portfolio .hero .showcase-stage .demo-frame,
+  .focus-portfolio .hero.has-free-drift .showcase-stage .demo-frame,
+  .focus-portfolio .hero .showcase-stage .showcase-screen {clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);}
+  .focus-portfolio .hero .showcase-slide img {padding-inline:3%;}
+}
+
+/* Compact desktop fold: reserve room for all three choices and the first project. */
+@media (min-width:1101px) {
+  .focus-portfolio .site-header {height:60px;}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {padding-block:18px 22px;gap:clamp(24px,3vw,48px);}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-visual {max-width:min(100%,max(400px,68svh));}
+  .focus-portfolio .hero .showcase-stage .demo-frame,.focus-portfolio .hero.has-free-drift .showcase-stage .demo-frame {aspect-ratio:2.08/1;}
+  .focus-portfolio .hero .preview-top {padding-bottom:5px;line-height:1.25;}
+  .focus-portfolio .hero .showcase-transport {padding-top:2px;}
+  .focus-portfolio .hero [data-hero-showcase] .preview-bottom {padding-top:2px;}
+  .focus-portfolio .spectral-expertise .expertise-grid {padding-block:10px 16px;gap:8px;}
+  .focus-portfolio .focus-heading {gap:2px;margin:0;}
+  .focus-portfolio .focus-heading h2 {font-size:clamp(27px,2.1vw,34px);line-height:1.05;}
+  .focus-portfolio .focus-subtitle {font-size:13px;line-height:1.25;}
+  .focus-portfolio .spectral-expertise .spectral-skill {min-height:100px;padding:10px 12px;}
+  .focus-portfolio .spectral-expertise .spectral-skill-body {gap:9px;padding-right:10px;}
+  .focus-portfolio .spectral-expertise .spectral-skill-copy {padding-left:9px;}
+  .focus-portfolio .spectral-expertise .spectral-skill h3 {font-size:clamp(22px,1.8vw,29px);line-height:1.04;margin-bottom:5px;}
+  .focus-portfolio .spectral-expertise .spectral-skill p {font-size:12px;line-height:1.3;}
+  .focus-portfolio .spectral-expertise .spectral-skill .skill-icon {width:44px;height:44px;flex-basis:44px;}
+  .focus-portfolio .focus-check {width:23px;height:23px;top:8px;}
+  .focus-portfolio .projects-section {padding-block:20px 38px;}
+  .focus-portfolio .projects-section .projects-side {margin-bottom:16px;}
+}
+@media (min-width:1101px) and (max-height:800px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {padding-block:12px 16px;}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-heading {font-size:clamp(30px,min(3vw,5.2vh),42px);}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-description {margin-block:12px 16px;}
+  .focus-portfolio .spectral-expertise .spectral-skill {min-height:94px;padding-block:8px;}
+  .focus-portfolio .spectral-expertise .spectral-skill h3 {font-size:clamp(20px,1.65vw,25px);}
+}
+
+/* v2.3 — Spectral Hero: more room without sacrificing the fold. */
+.focus-portfolio .hero [data-hero-showcase] .showcase-arrow:hover,
+.focus-portfolio .hero [data-hero-showcase] .showcase-play:hover {
+  background:color-mix(in srgb,var(--focus-deep) 65%,#102638);
+}
+@media (min-width:1101px) and (min-height:801px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {padding-block:26px 30px;}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-visual {max-width:min(100%,max(400px,71svh));}
+}
+@media (min-width:1101px) and (max-height:800px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {padding-block:16px 20px;}
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-visual {max-width:min(100%,max(400px,69svh));}
+}
+
+/* v2.4 — Balanced Spacing: let the hero, focus selector and work breathe.
+   The project section follows the document flow rather than a fixed fold. */
+.focus-portfolio .spectral-expertise .expertise-grid {
+  padding-block:28px 34px;
+  row-gap:18px;
+}
+.focus-portfolio .focus-heading {gap:5px;margin-bottom:3px;}
+.focus-portfolio .spectral-expertise {border-bottom-color:transparent;}
+.focus-portfolio .projects-section {padding-block:36px 48px;}
+.focus-portfolio .projects-section .projects-side {margin-bottom:28px;}
+.focus-portfolio [data-focus-project-title] .focus-project-accent {color:var(--focus-accent);}
+@media (min-width:901px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {
+    padding-block:clamp(30px,4.4svh,48px) clamp(36px,5svh,54px);
+  }
+  .focus-portfolio .spectral-expertise .expertise-grid {
+    padding-block:clamp(24px,3.2svh,36px) clamp(30px,4.2svh,46px);
+    row-gap:20px;
+  }
+  .focus-portfolio .focus-heading h2 {line-height:1.13;}
+  .focus-portfolio .projects-section {padding-block:clamp(32px,4.6svh,50px) 52px;}
+  .focus-portfolio .projects-section .projects-side {margin-bottom:30px;}
+}
+@media (min-width:1101px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-visual {
+    max-width:min(100%,max(400px,74svh));
+  }
+}
+@media (min-width:901px) and (max-height:800px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {padding-block:27px 32px;}
+  .focus-portfolio .spectral-expertise .expertise-grid {padding-block:22px 28px;row-gap:15px;}
+  .focus-portfolio .projects-section {padding-top:32px;}
+}
+@media (min-width:1101px) and (max-height:800px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero .hero-visual {max-width:min(100%,max(400px,71svh));}
+}
+@media (max-width:900px) {
+  .focus-portfolio main:has(> .spectral-expertise) > .hero > .hero-grid {padding-block:42px 54px;}
+}
+@media (max-width:600px) {
+  .focus-portfolio .spectral-expertise .expertise-grid {padding-block:28px 32px;row-gap:14px;}
+  .focus-portfolio .projects-section {padding-block:32px 42px;}
+}

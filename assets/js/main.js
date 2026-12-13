@@ -32,8 +32,9 @@
   const hero = document.querySelector("[data-hero-showcase]");
   if (hero) {
     const get = selector => hero.querySelector(selector);
-    const slides = [...hero.querySelectorAll(".showcase-slide")];
-    const jumps = [...hero.querySelectorAll("[data-hero-jump]")];
+    const allSlides = [...hero.querySelectorAll(".showcase-slide")];
+    const allJumps = [...hero.querySelectorAll("[data-hero-jump]")];
+    let slides = allSlides, jumps = allJumps;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const interval = 3000; // Fully visible hold time
     const slideDuration = 450;
@@ -41,7 +42,7 @@
     let motionId = 0;
     const settleMotion = () => {
       motionId++;
-      slides.forEach(el => el.classList.remove("is-leaving"));
+      allSlides.forEach(el => el.classList.remove("is-leaving"));
       motion.forEach(animation => animation.cancel());
       motion = [];
     };
@@ -69,8 +70,8 @@
       index = (next + slides.length) % slides.length;
       const slide = slides[index], d = slide.dataset;
       if (previous !== slide && previous.contains(document.activeElement)) get("[data-hero-play]").focus();
-      slides.forEach((el, i) => {
-        const current = i === index;
+      allSlides.forEach(el => {
+        const current = el === slide;
         el.classList.toggle("is-current", current);
         el.setAttribute("aria-hidden", String(!current));
         el.tabIndex = current ? 0 : -1;
@@ -90,7 +91,7 @@
           schedule();
         }).catch(() => {}); // Rapid navigation cancels superseded transitions.
       }
-      jumps.forEach((el, i) => { if(i === index) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current"); });
+      allJumps.forEach(el => { if(el === jumps[index]) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current"); });
       const count = `${pad(index + 1)} / ${pad(slides.length)}`;
       get("[data-hero-topline]").textContent = d.topline;
       get("[data-hero-meta]").textContent = d.state;
@@ -107,13 +108,34 @@
     get("[data-hero-prev]").addEventListener("click", () => show(index - 1, true));
     get("[data-hero-next]").addEventListener("click", () => show(index + 1, true));
     get("[data-hero-play]").addEventListener("click", () => setPlaying(!playing));
-    jumps.forEach((el, i) => el.addEventListener("click", () => show(i, true)));
+    allJumps.forEach(el => el.addEventListener("click", () => {
+      const target = jumps.indexOf(el);
+      if (target >= 0) show(target, true);
+    }));
+    hero.addEventListener("portfolio:focus", e => {
+      const group = e.detail;
+      let selected = allSlides.filter(el => (el.dataset.focusGroups || "").split(" ").includes(group));
+      if (!selected.length) selected = allSlides;
+      // Lead with game development in the interactive discipline, not an unbuilt concept.
+      if (group === "interactive") selected = [...selected.filter(el => el.dataset.state === "ILLUSTRATION"), ...selected.filter(el => el.dataset.state !== "ILLUSTRATION")];
+      stopTimer(); settleMotion();
+      slides = selected;
+      jumps = selected.map(el => allJumps[allSlides.indexOf(el)]);
+      allJumps.forEach(el => { el.hidden = !jumps.includes(el); });
+      // Keep indicators in the same order as the filtered slides.
+      jumps.forEach(el => get(".showcase-progress").append(el));
+      get(".showcase-progress").style.gridTemplateColumns = `repeat(${slides.length}, minmax(0, 1fr))`;
+      index = 0;
+      show(0);
+      schedule();
+    });
     hero.addEventListener("keydown", e => {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); show(index + (e.key === "ArrowLeft" ? -1 : 1), true); }
     });
     hero.addEventListener("focusin", e => { if (e.target.matches(".showcase-slide")) setPlaying(false); });
     document.addEventListener("visibilitychange", schedule);
     if (reduced.addEventListener) reduced.addEventListener("change", e => { if(e.matches) { settleMotion(); setPlaying(false); } });
+    get(".showcase-progress").style.gridTemplateColumns = `repeat(${slides.length}, minmax(0, 1fr))`;
     hero.classList.add("is-enhanced");
     show(0);
     setPlaying(playing);
@@ -184,7 +206,7 @@
         btn.setAttribute('aria-pressed', String(on));
       });
       items.forEach(card => {
-        card.hidden = category !== 'all' && card.dataset.projectCategory !== category;
+        card.hidden = category !== 'all' && !card.dataset.projectCategory.split(/\s+/).includes(category);
         if (!card.hidden) visible++;
       });
       if (count) count.textContent = `${visible} ${visible === 1 ? 'Eintrag' : 'Einträge'} sichtbar`;
@@ -205,7 +227,7 @@
   const expertise = main.querySelector(':scope > .spectral-expertise');
   const header = document.querySelector('.site-header');
   const grid = hero && hero.querySelector('.hero-grid');
-  if (!grid || !expertise || !header || hero.nextElementSibling !== expertise) return;
+  if (!grid || !expertise || !header || hero.nextElementSibling !== expertise || document.body.classList.contains('focus-portfolio')) return;
   const desktop = window.matchMedia('(min-width: 1101px)');
   const property = '--portfolio-fold-hero-height';
   let frame = 0;

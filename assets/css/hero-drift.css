@@ -69,3 +69,18 @@
       linear-gradient(120deg,#0a192a,#0b111c 65%,#091827);
   }
 }
+
+/* v2.10 – directional prism lighting, independent of the UI accent. */
+/* v2.10.2: attenuate the whole prism, including its highlights, in both themes. */
+.hero.has-free-drift .hero-drift-shape { opacity: .78; }
+.hero-drift-shape[data-prism-depth="ambient"] { z-index: 0; }
+.hero-drift-shape[data-prism-depth="outer"] { z-index: 1; }
+.hero-drift-shape[data-prism-depth="foreground"] { z-index: 2; }
+.hero-drift-shape .hero-prism-material { opacity: var(--drift-opacity, .65); }
+.hero-drift-shape .hero-prism-corner { opacity: min(1, calc(var(--drift-opacity, .65) * 1.08)); }
+.hero-drift-shape .hero-prism-tip { opacity: min(1, calc(var(--drift-opacity, .65) * 1.3)); }
+.hero-drift-shape .hero-prism-core { opacity: min(1, calc(var(--drift-opacity, .65) * 1.05)); }
+.hero.has-free-drift .hero-drift-shape .hero-prism { filter: drop-shadow(0 2px 4px rgba(27, 89, 143, .12)); }
+html[data-theme="light"] .hero.has-free-drift .hero-drift-shape .hero-prism {
+  filter: brightness(1.38) saturate(.72) drop-shadow(0 3px 8px #5474a323);
+}
