@@ -1,0 +1,298 @@
+/* Aurora v2.23 — Prismatic Glass. A restrained, faceted UI layer.
+   Only portfolio controls; no dialog/game, fragment materials, or motion changes. */
+body:is(.focus-portfolio,.aurora-subpage) {
+  --prism-angle:-18deg;
+  --prism-ink:#f2f8ff;
+  --prism-edge:#658c9e;
+  --prism-active-edge:#85c9c7;
+  --prism-quiet:linear-gradient(115deg,#224454e8,#14283eea 55%,#2d2946de);
+  --prism-primary:linear-gradient(158deg,#b8fff21d 0 42%,transparent 42.3%),linear-gradient(115deg,#287b78,#254b60 48%,#54416d);
+  --prism-selected:linear-gradient(158deg,#b8fff21c 0 43%,transparent 43.3%),linear-gradient(115deg,#245e63,#203a53 55%,#483758);
+  --prism-focus:#b4f4ef;
+}
+html[data-theme="light"] body:is(.focus-portfolio,.aurora-subpage) {
+  --prism-ink:#17334b;--prism-edge:#839eaf;--prism-active-edge:#397d80;
+  --prism-quiet:linear-gradient(115deg,#f9ffff,#e4edf5 65%,#eee7f8);
+  --prism-primary:linear-gradient(158deg,#ffffff85 0 42%,transparent 42.3%),linear-gradient(115deg,#b9e8dc,#d1e5ef 48%,#dcd0f2);
+  --prism-selected:linear-gradient(158deg,#ffffff66 0 43%,transparent 43.3%),linear-gradient(115deg,#c3e9e1,#dbeaf3 55%,#e0d4f1);
+  --prism-focus:#12665e;
+}
+html body:is(.focus-portfolio,.aurora-subpage) :is(main .button,.site-header .nav-contact,.site-header .theme-toggle,.site-header .menu-toggle,main .project-filter,main .gallery-selector button,main .focus-all,main .stack-tab,main a.project-arrow,main .editorial-link:not(p .editorial-link)) {position:relative;}
+html body:is(.focus-portfolio,.aurora-subpage) :is(main .button, .site-header .nav-contact, .site-header .theme-toggle, .site-header .menu-toggle, main .project-filter, main .gallery-selector button, main .focus-arrow, main .focus-all, main .stack-tab, main a.project-arrow, main .editorial-link:not(p .editorial-link), main .showcase-arrow, main .showcase-play) {
+  --prism-surface:var(--prism-quiet);--prism-stroke:var(--prism-edge);
+  isolation:isolate; border:0!important; border-radius:0!important;
+  background:transparent!important; box-shadow:none!important; clip-path:none!important;
+  color:var(--prism-ink)!important; text-decoration:none!important;
+}
+html body:is(.focus-portfolio,.aurora-subpage) :is(main .button, .site-header .nav-contact, .site-header .theme-toggle, .site-header .menu-toggle, main .project-filter, main .gallery-selector button, main .focus-arrow, main .focus-all, main .stack-tab, main a.project-arrow, main .editorial-link:not(p .editorial-link), main .showcase-arrow, main .showcase-play)::before {
+  content:"";position:absolute;inset:0 7px;z-index:-1;pointer-events:none;
+  transform:skewX(var(--prism-angle))!important; border-radius:0!important;
+  background:var(--prism-surface)!important;border:1px solid var(--prism-stroke)!important;
+  box-shadow:inset 0 1px 0 #ffffff17!important;transition:border-color .18s,filter .18s;
+}
+html body:is(.focus-portfolio,.aurora-subpage) :is(main .button-primary,.site-header .nav-contact,main .flagship-actions .editorial-link:first-child) {
+  --prism-surface:var(--prism-primary);--prism-stroke:var(--prism-active-edge);
+}
+html body:is(.focus-portfolio,.aurora-subpage) :is(main .project-filter.is-selected,main .gallery-selector button[aria-pressed=true],main .stack-tab[aria-selected=true],main .stack-tab.is-active) {
+  --prism-surface:var(--prism-selected);--prism-stroke:var(--prism-active-edge);
+}
+html body:is(.focus-portfolio,.aurora-subpage) :is(main .button, .site-header .nav-contact, .site-header .theme-toggle, .site-header .menu-toggle, main .project-filter, main .gallery-selector button, main .focus-arrow, main .focus-all, main .stack-tab, main a.project-arrow, main .editorial-link:not(p .editorial-link), main .showcase-arrow, main .showcase-play):hover::before, html body:is(.focus-portfolio,.aurora-subpage) :is(main .button, .site-header .nav-contact, .site-header .theme-toggle, .site-header .menu-toggle, main .project-filter, main .gallery-selector button, main .focus-arrow, main .focus-all, main .stack-tab, main a.project-arrow, main .editorial-link:not(p .editorial-link), main .showcase-arrow, main .showcase-play):focus-visible::before {border-color:var(--prism-focus)!important;filter:brightness(1.09);}
+html body:is(.focus-portfolio,.aurora-subpage) :is(main .button, .site-header .nav-contact, .site-header .theme-toggle, .site-header .menu-toggle, main .project-filter, main .gallery-selector button, main .focus-arrow, main .focus-all, main .stack-tab, main a.project-arrow, main .editorial-link:not(p .editorial-link), main .showcase-arrow, main .showcase-play):focus-visible {outline:2px solid var(--prism-focus)!important;outline-offset:3px!important;}
+html body:is(.focus-portfolio,.aurora-subpage) :is(main .button,.site-header .nav-contact,main .project-filter,main .gallery-selector button,main .focus-all,main .editorial-link:not(p .editorial-link)) {padding-inline:20px!important;}
+html body:is(.focus-portfolio,.aurora-subpage) :is(main .editorial-link:not(p .editorial-link),main .focus-all) {min-height:44px;padding-block:9px!important;align-items:center;white-space:normal;}
+html body:is(.focus-portfolio,.aurora-subpage) main .stack-tab {padding-inline:17px!important;}
+html body:is(.focus-portfolio,.aurora-subpage) main a.project-arrow {display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;}
+html body:is(.focus-portfolio,.aurora-subpage) :is(.theme-toggle,.menu-toggle,main .focus-arrow,main .showcase-arrow,main .showcase-play,main a.project-arrow)::before {inset-inline:6px;}
+/* Slider controls sit over sometimes very light screenshots: keep dark glass in both themes. */
+html body.focus-portfolio main :is(.showcase-arrow,.showcase-play) {--prism-surface:linear-gradient(115deg,#133546f5,#202b47f5);--prism-stroke:#8eafbe;color:#f2f8ff!important;}
+html body.focus-portfolio main .showcase-progress button span {border-radius:0!important;transform:skewX(-18deg);}
+/* Drift toggle uses ::before for its existing play/pause icon; draw the glass behind it. */
+html body.focus-portfolio > .hero-drift-toggle {background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;isolation:isolate;color:var(--prism-ink)!important;}
+html body.focus-portfolio > .hero-drift-toggle::after {content:"";position:absolute;inset:0 6px;z-index:-1;transform:skewX(var(--prism-angle));border:1px solid var(--prism-edge);background:var(--prism-quiet);pointer-events:none;}
+html body.focus-portfolio > .hero-drift-toggle:hover::after {border-color:var(--prism-focus);}
+/* The three large tiles retain their own accent, geometry and click targets. */
+html body.focus-portfolio #expertise .spectral-skill {--tile-facet:color-mix(in srgb,var(--tile-accent) 20%,transparent);}
+html body.focus-portfolio #expertise .spectral-skill::before {
+  border-radius:0!important;transform:skewX(var(--prism-angle))!important;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--tile-accent) 15%,transparent),transparent 58%),linear-gradient(120deg,color-mix(in srgb,var(--tile-base) 56%,#14283d),#172a40 65%,color-mix(in srgb,var(--tile-base) 50%,#26364c))!important;
+  border:1px solid color-mix(in srgb,var(--tile-accent) 42%,#3b5267)!important;box-shadow:none!important;
+}
+html body.focus-portfolio #expertise .spectral-skill::after {
+  border-radius:0!important;transform:skewX(var(--prism-angle))!important;
+  background:linear-gradient(125deg,transparent 5%,var(--tile-facet))!important;
+  clip-path:polygon(100% 0,100% 100%,45% 100%,74% 40%);opacity:1!important;
+}
+html body.focus-portfolio #expertise .spectral-skill.is-selected::before {
+  background:linear-gradient(155deg,color-mix(in srgb,var(--tile-accent) 24%,transparent),transparent 60%),linear-gradient(125deg,color-mix(in srgb,var(--tile-base) 78%,#173b4c),#143043 65%,color-mix(in srgb,var(--tile-base) 62%,#26384d))!important;
+  border-color:color-mix(in srgb,var(--tile-accent) 82%,#c2e0e5)!important;
+}
+html body.focus-portfolio #expertise .spectral-skill:is(:hover,:focus-within)::before {border-color:var(--tile-accent)!important;}
+html body.focus-portfolio #expertise .spectral-skill .skill-icon {background:none!important;border:0!important;box-shadow:none!important;color:var(--tile-accent)!important;border-radius:0!important;}
+html body.focus-portfolio #expertise .spectral-skill .skill-icon svg {filter:none!important;}
+html[data-theme="light"] body.focus-portfolio #expertise .spectral-skill::before {background:linear-gradient(155deg,#ffffffb0,transparent 60%),linear-gradient(125deg,#f1f8fb,var(--tile-pale))!important;border-color:color-mix(in srgb,var(--tile-edge) 65%,#9fb5c6)!important;}
+html[data-theme="light"] body.focus-portfolio #expertise .spectral-skill.is-selected::before {background:linear-gradient(155deg,#ffffff85,transparent 60%),linear-gradient(125deg,#f5fcfc,var(--tile-rich))!important;border-color:var(--tile-edge)!important;}
+html[data-theme="light"] body.focus-portfolio #expertise .spectral-skill .skill-icon {color:var(--tile-dark)!important;}
+html[data-theme="light"] body.focus-portfolio #expertise .spectral-skill::after {--tile-facet:color-mix(in srgb,var(--tile-edge) 22%,transparent);}
+/* Non-interactive technology labels stay compact and square; large reading cards are unchanged. */
+html body:is(.focus-portfolio,.aurora-subpage) main .tech-tags span {border-radius:0!important;}
+@media(max-width:900px) {html body:is(.focus-portfolio,.aurora-subpage){--prism-angle:-12deg;}}
+@media(max-width:600px) {html body:is(.focus-portfolio,.aurora-subpage){--prism-angle:-10deg;}}
+@media(prefers-reduced-motion:reduce) { html body:is(.focus-portfolio,.aurora-subpage) :is(main .button, .site-header .nav-contact, .site-header .theme-toggle, .site-header .menu-toggle, main .project-filter, main .gallery-selector button, main .focus-arrow, main .focus-all, main .stack-tab, main a.project-arrow, main .editorial-link:not(p .editorial-link), main .showcase-arrow, main .showcase-play)::before {transition:none!important;} }
+@media(forced-colors:active) { html body:is(.focus-portfolio,.aurora-subpage) :is(main .button, .site-header .nav-contact, .site-header .theme-toggle, .site-header .menu-toggle, main .project-filter, main .gallery-selector button, main .focus-arrow, main .focus-all, main .stack-tab, main a.project-arrow, main .editorial-link:not(p .editorial-link), main .showcase-arrow, main .showcase-play)::before {border-color:ButtonText!important;background:ButtonFace!important;} html body:is(.focus-portfolio,.aurora-subpage) :is(main .button, .site-header .nav-contact, .site-header .theme-toggle, .site-header .menu-toggle, main .project-filter, main .gallery-selector button, main .focus-arrow, main .focus-all, main .stack-tab, main a.project-arrow, main .editorial-link:not(p .editorial-link), main .showcase-arrow, main .showcase-play) {color:ButtonText!important;} }
+/* On narrow layouts the arrows are normal grid items, not absolutely positioned. */
+@media(max-width:900px){html body.focus-portfolio #expertise .focus-arrow{position:relative;}}
+/* Keep the selected material calm even where older rules added a drop shadow. */
+html body.focus-portfolio .hero .hero-actions .button {filter:none!important;}
+
+/* v2.23.1 — Aurora Facets: keep the original parallelogram silhouette.
+   Individual straight glass planes, restrained edges and readable controls. */
+html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact) {
+  --prism-stroke:#80dce1;
+  --prism-surface:linear-gradient(159deg,#d5ffff23 0%,#b5fff012 38%,transparent 38.5%),
+    linear-gradient(25deg,#9affef14 0%,transparent 32%),
+    linear-gradient(112deg,#358783 0%,#285563 45%,#56466d 100%);
+}
+html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact)::before {
+  border-color:var(--prism-stroke)!important;
+  box-shadow:inset 0 1px 0 #e1ffff35,inset 1px 0 0 #b0fff029,0 0 5px #69e2e51a!important;
+}
+html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact):is(:hover,:focus-visible)::before {
+  border-color:var(--prism-focus)!important;
+}
+html[data-theme="light"] body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact) {
+  --prism-stroke:#367f88;
+  --prism-surface:linear-gradient(159deg,#ffffffb0 0%,#ffffff44 38%,transparent 38.5%),
+    linear-gradient(112deg,#b2e3dc,#cce4ee 45%,#ded0ee);
+}
+html[data-theme="light"] body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact)::before {
+  box-shadow:inset 0 1px 0 #ffffffa0,inset 1px 0 0 #ffffff65,0 0 4px #398b9018!important;
+}
+/* The hard stops are straight internal glass edges. Each tile has its own cut. */
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill {
+  --facet-light:color-mix(in srgb,var(--tile-accent) 15%,transparent);
+  --facet-dark:color-mix(in srgb,var(--tile-base) 27%,transparent);
+  --facet-edge:color-mix(in srgb,var(--tile-accent) 55%,#536b80);
+  --facet-angle:155deg;
+  --facet-stop:43%;
+  --facet-cut:polygon(100% 0,100% 100%,48% 100%,70% 48%);
+}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill--software {
+  --facet-angle:159deg;--facet-stop:39%;
+  --facet-cut:polygon(100% 0,100% 100%,35% 100%,70% 41%);
+}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill--web {
+  --facet-angle:166deg;--facet-stop:46%;
+  --facet-cut:polygon(100% 22%,100% 100%,44% 100%,67% 55%);
+}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill--interactive {
+  --facet-angle:150deg;--facet-stop:42%;
+  --facet-cut:polygon(100% 0,100% 100%,57% 100%,77% 49%);
+}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill::before {
+  background:linear-gradient(var(--facet-angle),var(--facet-light),transparent var(--facet-stop),#07192723 var(--facet-stop),transparent 90%),
+    linear-gradient(120deg,color-mix(in srgb,var(--tile-base) 64%,#20374b),#14283d 65%,color-mix(in srgb,var(--tile-base) 52%,#2e3b51))!important;
+  border-color:var(--facet-edge)!important;
+  box-shadow:inset 0 1px 0 #e2ffff17!important;
+}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill::after {
+  /* Leave the one-pixel outer frame unobscured. */
+  inset:1px;
+  clip-path:var(--facet-cut)!important;
+  background:linear-gradient(145deg,var(--facet-dark),var(--facet-light))!important;
+  opacity:.88!important;
+}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill.is-selected::before {
+  background:linear-gradient(var(--facet-angle),color-mix(in srgb,var(--tile-accent) 30%,transparent),var(--facet-light) var(--facet-stop),#091c2926 var(--facet-stop),transparent 92%),
+    linear-gradient(120deg,color-mix(in srgb,var(--tile-base) 72%,#274f59),#173244 61%,color-mix(in srgb,var(--tile-base) 64%,#33465a))!important;
+  border-color:color-mix(in srgb,var(--tile-accent) 70%,#e0f6f7)!important;
+  box-shadow:inset 0 1px 0 #e2ffff35,0 0 5px color-mix(in srgb,var(--tile-accent) 14%,transparent)!important;
+}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill.is-selected::after {opacity:1!important;}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill:is(:hover,:focus-within)::before {border-color:var(--tile-accent)!important;}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill-copy {border-color:transparent!important;padding-left:4px;}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill .skill-icon svg {width:76%;height:76%;max-width:34px;max-height:34px;stroke-width:1.55;}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill .skill-icon {color:color-mix(in srgb,var(--tile-accent) 65%,#e5f1fb)!important;}
+html body.aurora-continuum.focus-portfolio #expertise .spectral-skill.is-selected .skill-icon {color:color-mix(in srgb,var(--tile-accent) 80%,#e5f1fb)!important;}
+html[data-theme="light"] body.aurora-continuum.focus-portfolio #expertise .spectral-skill {
+  --facet-light:color-mix(in srgb,var(--tile-edge) 14%,transparent);
+  --facet-dark:#ffffff35;
+  --facet-edge:color-mix(in srgb,var(--tile-edge) 65%,#9fb5c6);
+}
+html[data-theme="light"] body.aurora-continuum.focus-portfolio #expertise .spectral-skill::before {
+  background:linear-gradient(var(--facet-angle),#ffffffc0,#ffffff40 var(--facet-stop),transparent var(--facet-stop)),linear-gradient(125deg,#f1f8fb,var(--tile-pale))!important;
+  box-shadow:inset 0 1px 0 #ffffffc0!important;
+}
+html[data-theme="light"] body.aurora-continuum.focus-portfolio #expertise .spectral-skill.is-selected::before {
+  background:linear-gradient(var(--facet-angle),#ffffffc0,#ffffff45 var(--facet-stop),transparent var(--facet-stop)),linear-gradient(125deg,#f5fcfc,var(--tile-rich))!important;
+  border-color:var(--tile-dark)!important;
+  box-shadow:inset 0 1px 0 #ffffffb0!important;
+}
+html[data-theme="light"] body.aurora-continuum.focus-portfolio #expertise .spectral-skill .skill-icon {color:var(--tile-dark)!important;}
+html[data-theme="light"] body.aurora-continuum.focus-portfolio #expertise .spectral-skill:is(:hover,:focus-within)::before {border-color:var(--tile-dark)!important;}
+@media (min-width:1101px) {
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill {min-height:100px!important;padding-block:11px!important;}
+}
+@media (forced-colors:active) {
+  html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact)::before,
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill::before {background:ButtonFace!important;border-color:ButtonText!important;box-shadow:none!important;}
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill::after {display:none!important;}
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill.is-selected::before {border-color:Highlight!important;}
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill .skill-icon {color:ButtonText!important;}
+}
+
+/* v2.23.2 - Quiet CTA edges: only the hero projects CTA and header contact CTA.
+   Keep the existing glass fill, silhouette and all other controls unchanged. */
+@media (forced-colors: none) {
+  html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact) {
+    --prism-stroke:#8293a3;
+    --cta-quiet-hover:#a0afbd;
+    --cta-quiet-focus:#d0dbe5;
+  }
+  html[data-theme="light"] body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact) {
+    --prism-stroke:#8495a3;
+    --cta-quiet-hover:#657783;
+    --cta-quiet-focus:#405566;
+  }
+  html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact)::before {
+    border-color:var(--prism-stroke)!important;
+    box-shadow:none!important;
+  }
+  html[data-theme="light"] body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact)::before {
+    box-shadow:none!important;
+  }
+  html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact):is(:hover,:focus-visible)::before {
+    border-color:var(--cta-quiet-hover)!important;
+  }
+  html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact):focus-visible {
+    outline-color:var(--cta-quiet-focus)!important;
+  }
+}
+
+
+/* v2.23.3 - Aurora CTA hover color.
+   Remove upward hover motion for the two main CTAs and use a richer multicolor hover state instead. */
+@media (forced-colors: none) {
+  html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact) {
+    --cta-hover-outline:#c2ced8;
+    --cta-hover-focus:#dbe6ef;
+    transition:color .18s ease,filter .18s ease!important;
+  }
+  html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact):is(:hover,:focus-visible) {
+    transform:none!important;
+    filter:none!important;
+    color:#ffffff!important;
+    --prism-surface:linear-gradient(159deg,#efffff30 0%,#d7fff118 36%,transparent 36.5%),
+      linear-gradient(28deg,#72ffe633 0%,transparent 30%),
+      linear-gradient(108deg,#2fb8ac 0%,#356e81 44%,#8156a6 100%);
+  }
+  html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact):is(:hover,:focus-visible)::before {
+    border-color:var(--cta-hover-outline)!important;
+    box-shadow:inset 0 1px 0 #f1ffff4a,0 0 12px #63e2d41f,0 0 12px #9f7cdf1a!important;
+    filter:saturate(1.18) brightness(1.04);
+  }
+  html body:is(.focus-portfolio,.aurora-subpage) .hero .hero-actions .button-primary.angled-button:hover {
+    transform:none!important;
+  }
+  html body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact):focus-visible {
+    outline-color:var(--cta-hover-focus)!important;
+  }
+  html[data-theme="light"] body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact) {
+    --cta-hover-outline:#6f8090;
+    --cta-hover-focus:#42586b;
+  }
+  html[data-theme="light"] body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact):is(:hover,:focus-visible) {
+    --prism-surface:linear-gradient(159deg,#ffffffc4 0%,#ffffff5e 36%,transparent 36.5%),
+      linear-gradient(28deg,#7ae7d322 0%,transparent 30%),
+      linear-gradient(108deg,#b4ece1 0%,#cfe0eb 46%,#ddd1ef 100%);
+  }
+  html[data-theme="light"] body:is(.focus-portfolio,.aurora-subpage) :is(.hero .hero-actions .button-primary.angled-button,.site-header .nav-contact):is(:hover,:focus-visible)::before {
+    box-shadow:inset 0 1px 0 #ffffffd8,0 0 10px #72d9c415!important;
+    filter:saturate(1.06) brightness(1.01);
+  }
+}
+
+
+/* v2.23.4 - Focus tile selection contrast.
+   Non-selected expertise tiles are darker and slightly more transparent so the active one reads more clearly. */
+@media (forced-colors: none) {
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill:not(.is-selected)::before {
+    background:linear-gradient(var(--facet-angle),color-mix(in srgb,var(--tile-accent) 9%,transparent),transparent calc(var(--facet-stop) - 1.5%),#06132038 calc(var(--facet-stop) - 1.5%),transparent 92%),
+      linear-gradient(120deg,color-mix(in srgb,var(--tile-base) 42%,#142438),#0d1d2f 66%,color-mix(in srgb,var(--tile-base) 31%,#203145))!important;
+    border-color:color-mix(in srgb,var(--tile-accent) 28%,#41586b)!important;
+    box-shadow:inset 0 1px 0 #d8ffff10!important;
+  }
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill:not(.is-selected)::after {
+    opacity:.56!important;
+  }
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill:not(.is-selected) .skill-icon {
+    color:color-mix(in srgb,var(--tile-accent) 48%,#d8e8f4)!important;
+    opacity:.88;
+  }
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill:not(.is-selected) h3 {
+    opacity:.86;
+  }
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill:not(.is-selected) p {
+    opacity:.70;
+  }
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill.is-selected h3,
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill.is-selected p,
+  html body.aurora-continuum.focus-portfolio #expertise .spectral-skill.is-selected .skill-icon {
+    opacity:1;
+  }
+  html[data-theme="light"] body.aurora-continuum.focus-portfolio #expertise .spectral-skill:not(.is-selected)::before {
+    background:linear-gradient(var(--facet-angle),#ffffff9c,#ffffff2f var(--facet-stop),transparent var(--facet-stop)),
+      linear-gradient(125deg,#dde8f0,color-mix(in srgb,var(--tile-pale) 74%,#d4dee8))!important;
+    border-color:color-mix(in srgb,var(--tile-edge) 42%,#a5b5c3)!important;
+    box-shadow:inset 0 1px 0 #ffffff80!important;
+  }
+  html[data-theme="light"] body.aurora-continuum.focus-portfolio #expertise .spectral-skill:not(.is-selected)::after {
+    opacity:.42!important;
+  }
+  html[data-theme="light"] body.aurora-continuum.focus-portfolio #expertise .spectral-skill:not(.is-selected) .skill-icon,
+  html[data-theme="light"] body.aurora-continuum.focus-portfolio #expertise .spectral-skill:not(.is-selected) h3 {
+    opacity:.82;
+  }
+  html[data-theme="light"] body.aurora-continuum.focus-portfolio #expertise .spectral-skill:not(.is-selected) p {
+    opacity:.72;
+  }
+}

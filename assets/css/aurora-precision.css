@@ -1,0 +1,59 @@
+/* Inter 4.1 (SIL OFL 1.1). Fetch once with tools/install-aurora-fonts.ps1.
+   No external font requests at runtime. Local/system fallback if not installed. */
+@font-face {font-family:"Aurora Inter";src:url("../fonts/InterVariable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;}
+@font-face {font-family:"Aurora Inter";src:url("../fonts/InterVariable-Italic.woff2") format("woff2");font-style:italic;font-weight:100 900;font-display:swap;}
+/* Aurora Precision v2.22 — shared type and component tokens. Loaded last on all pages. */
+body:is(.focus-portfolio,.aurora-subpage){--font:"Aurora Inter",Inter,"Segoe UI",Arial,sans-serif;--aurora-display:"Aurora Inter","Inter Display",Inter,"Segoe UI",Arial,sans-serif;--aurora-label:var(--font);--aurora-radius:6px;font-family:var(--font);}
+body:is(.focus-portfolio,.aurora-subpage) :is(main h1,main h2,main h3,main h4,.brand-name){font-family:var(--aurora-display)!important;font-weight:650!important;letter-spacing:-0.035em!important;}
+body:is(.focus-portfolio,.aurora-subpage) .brand-name{font-size:18px!important;letter-spacing:-.025em!important;}
+body:is(.focus-portfolio,.aurora-subpage) :is(.eyebrow,.brand-role,.detail-label,.gallery-card-meta,.concept-meta,.about-index,.subpage-case-preview figcaption,.preview-top,.product-screen-caption){font-family:var(--aurora-label)!important;font-weight:600!important;letter-spacing:0.135em!important;font-size:10px!important;line-height:1.45!important;}
+body:is(.focus-portfolio,.aurora-subpage) .brand-role{font-size:9px!important;letter-spacing:.13em!important;}
+body:is(.focus-portfolio,.aurora-subpage) .site-nav :is(.nav-link,.nav-contact){font-size:14px!important;font-weight:550!important;letter-spacing:0!important;}
+body:is(.focus-portfolio,.aurora-subpage) :is(main .button,.nav-contact,.editorial-link,.project-filter,.gallery-selector button){font-family:var(--font)!important;font-weight:600!important;letter-spacing:0!important;}
+body:is(.focus-portfolio,.aurora-subpage) :is(main .button,.nav-contact,.project-filter,.gallery-selector button){font-size:14px!important;min-height:44px;}
+body:is(.focus-portfolio,.aurora-subpage) :is(.hero-description,.subpage-lead,.subpage-case-copy>p:not(.eyebrow),.detail-main p,.detail-main li,.editorial-section p){font-size:clamp(16px,1.1vw,18px)!important;line-height:1.62!important;}
+body:is(.focus-portfolio,.aurora-subpage) .hero-description{max-width:570px!important;}
+body:is(.focus-portfolio,.aurora-subpage) .hero .hero-heading{font-size:clamp(32px,3.15vw,56px)!important;line-height:1.09!important;letter-spacing:-0.035em!important;}
+body:is(.focus-portfolio,.aurora-subpage) .hero .hero-heading em{font-weight:600!important;font-style:normal!important;}
+
+body:is(.focus-portfolio,.aurora-subpage) .focus-heading h2{font-size:clamp(27px,2.1vw,36px)!important;line-height:1.14!important;}
+body:is(.focus-portfolio,.aurora-subpage) .spectral-expertise .spectral-skill h3{font-size:clamp(20px,1.72vw,27px)!important;font-weight:650!important;line-height:1.12!important;letter-spacing:-0.035em!important;}
+body:is(.focus-portfolio,.aurora-subpage) .spectral-expertise .spectral-skill p{font-size:12px!important;line-height:1.4!important;}
+body:is(.focus-portfolio,.aurora-subpage) .focus-subtitle{font-size:14px!important;line-height:1.5!important;}
+body:is(.focus-portfolio,.aurora-subpage) :is(.project-card,.subpage-case-preview,.case-facts>div,.case-strategies>article,.gallery-figure,.about-focus-grid article,.detail-grid>div){border-radius:var(--aurora-radius)!important;}
+body:is(.focus-portfolio,.aurora-subpage) .hero .hero-actions .button-primary::before{box-shadow:0 0 10px var(--focus-glow)!important;}
+body.aurora-subpage main h1{font-size:clamp(37px,4.2vw,64px)!important;line-height:1.09!important;}
+body.aurora-subpage main h2{font-size:clamp(27px,2.45vw,40px)!important;line-height:1.18!important;}
+body.aurora-subpage main .project-card h3{font-size:clamp(22px,1.85vw,27px)!important;line-height:1.16!important;}
+@media(min-width:1101px){body:is(.focus-portfolio,.aurora-subpage) .hero>.hero-grid{padding-block:50px 46px!important;}
+body:is(.focus-portfolio,.aurora-subpage) .spectral-expertise .spectral-skill{padding-block:13px!important;min-height:104px!important;}}
+@media(max-width:600px){body:is(.focus-portfolio,.aurora-subpage) .hero .hero-heading{font-size:clamp(29px,7.6vw,36px)!important;}body:is(.focus-portfolio,.aurora-subpage) .spectral-expertise .spectral-skill h3{font-size:20px!important;}body:is(.focus-portfolio,.aurora-subpage) .brand-name{font-size:16px!important;}}
+
+/* Shared component rhythm, preserving the existing accent and glass materials. */
+body:is(.focus-portfolio,.aurora-subpage) {
+  --aurora-space-1:4px; --aurora-space-2:8px; --aurora-space-3:12px;
+  --aurora-space-4:16px; --aurora-space-5:24px; --aurora-space-6:32px;
+  --aurora-space-7:48px; --aurora-space-8:64px;
+  font-optical-sizing:none;
+}
+body:is(.focus-portfolio,.aurora-subpage) :is(main h1,main h2,main h3,main h4,.brand-name) {
+  font-optical-sizing:none; font-variation-settings:"opsz" 32;
+}
+body:is(.focus-portfolio,.aurora-subpage) :is(main h2:not(.showcase-sr)) {line-height:1.18;}
+body:is(.focus-portfolio,.aurora-subpage) :is(main h3,main h4) {line-height:1.2;}
+body:is(.focus-portfolio,.aurora-subpage) :is(main .tech-tags) {gap:var(--aurora-space-2);}
+body:is(.focus-portfolio,.aurora-subpage) main .tech-tags span {
+  font-family:var(--font);font-size:11px!important;font-weight:550;line-height:1.35;
+  padding:5px 9px;border-radius:3px;letter-spacing:0;
+}
+body:is(.focus-portfolio,.aurora-subpage) :is(main .project-kicker,main .case-facts span,main .stack-tab-number,main .project-count) {
+  font-family:var(--aurora-label);font-size:11px;letter-spacing:.085em;font-weight:600;line-height:1.45;
+}
+body:is(.focus-portfolio,.aurora-subpage) :is(main .button,.nav-contact) {gap:var(--aurora-space-3);}
+body:is(.focus-portfolio,.aurora-subpage) :is(main .editorial-link,main .inline-action) {font-size:14px;line-height:1.5;}
+body:is(.focus-portfolio,.aurora-subpage) :is(main .project-filter,main .gallery-selector button) {border-radius:4px;}
+body:is(.focus-portfolio,.aurora-subpage) :is(.footer,.footer a) {font-family:var(--font);font-size:12px;line-height:1.55;}
+body:is(.focus-portfolio,.aurora-subpage) main :is(code,pre,kbd) {font-family:ui-monospace,Consolas,"Liberation Mono",monospace;}
+/* The game keeps its original inherited font, unaffected by portfolio typography. */
+body.focus-portfolio .aurora-game {--font:"Segoe UI Variable","Segoe UI",Inter,Arial,sans-serif;font-family:var(--font);font-optical-sizing:auto;font-variation-settings:normal;}
+@media(max-width:600px){body:is(.focus-portfolio,.aurora-subpage) .site-nav :is(.nav-link,.nav-contact){font-size:14px!important;}body:is(.focus-portfolio,.aurora-subpage) main .button{max-width:100%;white-space:normal;}}

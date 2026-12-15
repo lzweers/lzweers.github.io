@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><g transform="translate(-150 22) rotate(-12 180 85)" opacity="0.65"><svg width="360" height="170" class="hero-prism" viewBox="0 0 208 112" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="hero-prism-0-front" gradientUnits="userSpaceOnUse" x1="168" y1="106" x2="37" y2="4"><stop offset="0" stop-color="#25bfff" stop-opacity="0.52"/><stop offset=".29" stop-color="#245caa" stop-opacity="0.43"/><stop offset=".61" stop-color="#15243c" stop-opacity=".36"/><stop offset="1" stop-color="#245caa" stop-opacity="0.36"/></linearGradient>
+        <linearGradient id="hero-prism-0-side" gradientUnits="userSpaceOnUse" x1="168" y1="106" x2="37" y2="4"><stop offset="0" stop-color="#245caa" stop-opacity=".44"/><stop offset=".45" stop-color="#09152b" stop-opacity=".76"/><stop offset="1" stop-color="#25bfff" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="hero-prism-0-edge" gradientUnits="userSpaceOnUse" x1="168" y1="106" x2="37" y2="4"><stop offset="0" stop-color="#25bfff" stop-opacity=".52"/><stop offset=".48" stop-color="#245caa" stop-opacity=".23"/><stop offset="1" stop-color="#25bfff" stop-opacity=".48"/></linearGradient>
+        <radialGradient id="hero-prism-0-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-107.000 0.000 17.639 -49.978 168.000 106.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#9fe4ff" stop-opacity=".76"/><stop offset=".035" stop-color="#9fe4ff" stop-opacity=".70"/><stop offset=".12" stop-color="#25bfff" stop-opacity=".69"/><stop offset=".30" stop-color="#25bfff" stop-opacity=".39"/><stop offset=".58" stop-color="#25bfff" stop-opacity=".13"/><stop offset=".83" stop-color="#25bfff" stop-opacity=".035"/><stop offset="1" stop-color="#25bfff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-0-bounce" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(105.000 0.000 -17.709 53.126 37.000 4.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#9fe4ff" stop-opacity=".76"/><stop offset=".035" stop-color="#9fe4ff" stop-opacity=".70"/><stop offset=".12" stop-color="#25bfff" stop-opacity=".69"/><stop offset=".30" stop-color="#25bfff" stop-opacity=".39"/><stop offset=".58" stop-color="#25bfff" stop-opacity=".13"/><stop offset=".83" stop-color="#25bfff" stop-opacity=".035"/><stop offset="1" stop-color="#25bfff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-0-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-107.000 0.000 17.639 -49.978 168.000 106.000)"><stop offset="0" stop-color="#9fe4ff" stop-opacity=".82"/><stop offset=".045" stop-color="#9fe4ff" stop-opacity=".78"/><stop offset=".18" stop-color="#25bfff" stop-opacity=".86"/><stop offset=".47" stop-color="#25bfff" stop-opacity=".53"/><stop offset=".82" stop-color="#25bfff" stop-opacity=".13"/><stop offset="1" stop-color="#25bfff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-0-secondary-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(105.000 0.000 -17.709 53.126 37.000 4.000)"><stop offset="0" stop-color="#9fe4ff" stop-opacity=".82"/><stop offset=".045" stop-color="#9fe4ff" stop-opacity=".78"/><stop offset=".18" stop-color="#25bfff" stop-opacity=".86"/><stop offset=".47" stop-color="#25bfff" stop-opacity=".53"/><stop offset=".82" stop-color="#25bfff" stop-opacity=".13"/><stop offset="1" stop-color="#25bfff" stop-opacity="0"/></radialGradient>
+        <filter id="hero-prism-0-halo" x="-45%" y="-65%" width="190%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <g class="hero-prism-material">
+      <polygon points="37,4 204,4 168,106 3,106" fill="url(#hero-prism-0-front)"/>
+      
+      <polygon points="37,4 204,4 168,106 3,106" fill="none" stroke="url(#hero-prism-0-edge)" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="hero-prism-reflection">
+        <polygon class="hero-prism-corner" points="37,4 204,4 168,106 3,106" fill="url(#hero-prism-0-light)"/>
+        <polygon class="hero-prism-corner" points="37,4 204,4 168,106 3,106" fill="url(#hero-prism-0-bounce)"/>
+        <g filter="url(#hero-prism-0-halo)" opacity=".36">
+          <polyline points="193.2,34.60000000000001 168,106 52.500000000000014,106" fill="none" stroke="url(#hero-prism-0-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="13.200000000000003,75.39999999999999 37,4 153.89999999999998,4" fill="none" stroke="url(#hero-prism-0-secondary-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-tip">
+          <polyline points="193.2,34.60000000000001 168,106 52.500000000000014,106" fill="none" stroke="url(#hero-prism-0-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="13.200000000000003,75.39999999999999 37,4 153.89999999999998,4" fill="none" stroke="url(#hero-prism-0-secondary-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-core" fill="none" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="169.62,101.41 168,106 160.575,106" stroke="url(#hero-prism-0-rim)" vector-effect="non-scaling-stroke"/>
+          <polyline points="35.47,8.59 37,4 44.515,4" stroke="url(#hero-prism-0-secondary-rim)" vector-effect="non-scaling-stroke"/>
+        </g>
+      </g>
+    </svg></g><g transform="translate(1260 -30) rotate(-8 150 75)" opacity="0.48"><svg width="300" height="150" class="hero-prism" viewBox="0 0 208 112" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="hero-prism-3-front" gradientUnits="userSpaceOnUse" x1="55" y1="8" x2="148" y2="103"><stop offset="0" stop-color="#8860ff" stop-opacity="0.52"/><stop offset=".29" stop-color="#57267d" stop-opacity="0.43"/><stop offset=".61" stop-color="#15243c" stop-opacity=".36"/><stop offset="1" stop-color="#124c39" stop-opacity="0.36"/></linearGradient>
+        <linearGradient id="hero-prism-3-side" gradientUnits="userSpaceOnUse" x1="55" y1="8" x2="148" y2="103"><stop offset="0" stop-color="#57267d" stop-opacity=".44"/><stop offset=".45" stop-color="#09152b" stop-opacity=".76"/><stop offset="1" stop-color="#28ff9c" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="hero-prism-3-edge" gradientUnits="userSpaceOnUse" x1="55" y1="8" x2="148" y2="103"><stop offset="0" stop-color="#8860ff" stop-opacity=".52"/><stop offset=".48" stop-color="#57267d" stop-opacity=".23"/><stop offset="1" stop-color="#28ff9c" stop-opacity=".48"/></linearGradient>
+        <radialGradient id="hero-prism-3-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(106.884 -4.988 -24.072 47.218 55.000 8.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#d2baff" stop-opacity=".76"/><stop offset=".035" stop-color="#d2baff" stop-opacity=".70"/><stop offset=".12" stop-color="#8860ff" stop-opacity=".69"/><stop offset=".30" stop-color="#8860ff" stop-opacity=".39"/><stop offset=".58" stop-color="#8860ff" stop-opacity=".13"/><stop offset=".83" stop-color="#8860ff" stop-opacity=".035"/><stop offset="1" stop-color="#8860ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-3-bounce" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-104.878 5.063 27.318 -48.885 148.000 103.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#a0ffd2" stop-opacity=".76"/><stop offset=".035" stop-color="#a0ffd2" stop-opacity=".70"/><stop offset=".12" stop-color="#28ff9c" stop-opacity=".69"/><stop offset=".30" stop-color="#28ff9c" stop-opacity=".39"/><stop offset=".58" stop-color="#28ff9c" stop-opacity=".13"/><stop offset=".83" stop-color="#28ff9c" stop-opacity=".035"/><stop offset="1" stop-color="#28ff9c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-3-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(106.884 -4.988 -24.072 47.218 55.000 8.000)"><stop offset="0" stop-color="#d2baff" stop-opacity=".82"/><stop offset=".045" stop-color="#d2baff" stop-opacity=".78"/><stop offset=".18" stop-color="#8860ff" stop-opacity=".86"/><stop offset=".47" stop-color="#8860ff" stop-opacity=".53"/><stop offset=".82" stop-color="#8860ff" stop-opacity=".13"/><stop offset="1" stop-color="#8860ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-3-emerald-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-104.878 5.063 27.318 -48.885 148.000 103.000)"><stop offset="0" stop-color="#a0ffd2" stop-opacity=".82"/><stop offset=".045" stop-color="#a0ffd2" stop-opacity=".78"/><stop offset=".18" stop-color="#28ff9c" stop-opacity=".86"/><stop offset=".47" stop-color="#28ff9c" stop-opacity=".53"/><stop offset=".82" stop-color="#28ff9c" stop-opacity=".13"/><stop offset="1" stop-color="#28ff9c" stop-opacity="0"/></radialGradient>
+        <filter id="hero-prism-3-halo" x="-45%" y="-65%" width="190%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <g class="hero-prism-material">
+      <polygon points="55,8 205,1 148,103 3,110" fill="url(#hero-prism-3-front)"/>
+      
+      <polygon points="55,8 205,1 148,103 3,110" fill="none" stroke="url(#hero-prism-3-edge)" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="hero-prism-reflection">
+        <polygon class="hero-prism-corner" points="55,8 205,1 148,103 3,110" fill="url(#hero-prism-3-light)"/>
+        <polygon class="hero-prism-corner" points="55,8 205,1 148,103 3,110" fill="url(#hero-prism-3-bounce)"/>
+        <g filter="url(#hero-prism-3-halo)" opacity=".36">
+          <polyline points="18.6,79.39999999999999 55,8 160,3.1000000000000005" fill="none" stroke="url(#hero-prism-3-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="187.9,31.60000000000001 148,103 46.5,107.9" fill="none" stroke="url(#hero-prism-3-emerald-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-tip">
+          <polyline points="18.6,79.39999999999999 55,8 160,3.1000000000000005" fill="none" stroke="url(#hero-prism-3-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="187.9,31.60000000000001 148,103 46.5,107.9" fill="none" stroke="url(#hero-prism-3-emerald-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-core" fill="none" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="52.66,12.59 55,8 61.75,7.685" stroke="url(#hero-prism-3-rim)" vector-effect="non-scaling-stroke"/>
+          <polyline points="150.565,98.41 148,103 141.475,103.315" stroke="url(#hero-prism-3-emerald-rim)" vector-effect="non-scaling-stroke"/>
+        </g>
+      </g>
+    </svg></g><g transform="translate(24 165) rotate(-18 72.5 39)" opacity="0.48"><svg width="145" height="78" class="hero-prism" viewBox="0 0 208 112" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="hero-prism-2-front" gradientUnits="userSpaceOnUse" x1="38" y1="20" x2="151" y2="76"><stop offset="0" stop-color="#3d9dff" stop-opacity="0.33"/><stop offset=".29" stop-color="#244eaa" stop-opacity="0.31"/><stop offset=".61" stop-color="#15243c" stop-opacity=".36"/><stop offset="1" stop-color="#124c39" stop-opacity="0.24"/></linearGradient>
+        <linearGradient id="hero-prism-2-side" gradientUnits="userSpaceOnUse" x1="38" y1="20" x2="151" y2="76"><stop offset="0" stop-color="#244eaa" stop-opacity=".44"/><stop offset=".45" stop-color="#09152b" stop-opacity=".76"/><stop offset="1" stop-color="#28ff9c" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="hero-prism-2-edge" gradientUnits="userSpaceOnUse" x1="38" y1="20" x2="151" y2="76"><stop offset="0" stop-color="#3d9dff" stop-opacity=".52"/><stop offset=".48" stop-color="#244eaa" stop-opacity=".23"/><stop offset="1" stop-color="#28ff9c" stop-opacity=".48"/></linearGradient>
+        <radialGradient id="hero-prism-2-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(104.420 -11.026 -23.247 53.137 38.000 20.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#acd5ff" stop-opacity=".76"/><stop offset=".035" stop-color="#acd5ff" stop-opacity=".70"/><stop offset=".12" stop-color="#3d9dff" stop-opacity=".69"/><stop offset=".30" stop-color="#3d9dff" stop-opacity=".39"/><stop offset=".58" stop-color="#3d9dff" stop-opacity=".13"/><stop offset=".83" stop-color="#3d9dff" stop-opacity=".035"/><stop offset="1" stop-color="#3d9dff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-2-bounce" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-108.582 17.608 32.964 -50.133 151.000 76.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#a0ffd2" stop-opacity=".76"/><stop offset=".035" stop-color="#a0ffd2" stop-opacity=".70"/><stop offset=".12" stop-color="#28ff9c" stop-opacity=".69"/><stop offset=".30" stop-color="#28ff9c" stop-opacity=".39"/><stop offset=".58" stop-color="#28ff9c" stop-opacity=".13"/><stop offset=".83" stop-color="#28ff9c" stop-opacity=".035"/><stop offset="1" stop-color="#28ff9c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-2-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(104.420 -11.026 -23.247 53.137 38.000 20.000)"><stop offset="0" stop-color="#acd5ff" stop-opacity=".82"/><stop offset=".045" stop-color="#acd5ff" stop-opacity=".78"/><stop offset=".18" stop-color="#3d9dff" stop-opacity=".86"/><stop offset=".47" stop-color="#3d9dff" stop-opacity=".53"/><stop offset=".82" stop-color="#3d9dff" stop-opacity=".13"/><stop offset="1" stop-color="#3d9dff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-2-emerald-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-108.582 17.608 32.964 -50.133 151.000 76.000)"><stop offset="0" stop-color="#a0ffd2" stop-opacity=".82"/><stop offset=".045" stop-color="#a0ffd2" stop-opacity=".78"/><stop offset=".18" stop-color="#28ff9c" stop-opacity=".86"/><stop offset=".47" stop-color="#28ff9c" stop-opacity=".53"/><stop offset=".82" stop-color="#28ff9c" stop-opacity=".13"/><stop offset="1" stop-color="#28ff9c" stop-opacity="0"/></radialGradient>
+        <filter id="hero-prism-2-halo" x="-45%" y="-65%" width="190%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <g class="hero-prism-material">
+      <polygon points="38,20 199,3 151,76 3,100" fill="url(#hero-prism-2-front)"/>
+      <polygon points="3,100 151,76 163,86 13,108" fill="url(#hero-prism-2-side)" stroke="#3d9dff" stroke-opacity=".18" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+      <polygon points="199,3 204,13 163,86 151,76" fill="url(#hero-prism-2-side)" stroke="#9271ff" stroke-opacity=".19" stroke-width=".65" vector-effect="non-scaling-stroke"/>
+      <polygon points="38,20 199,3 151,76 3,100" fill="none" stroke="url(#hero-prism-2-edge)" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="hero-prism-reflection">
+        <polygon class="hero-prism-corner" points="38,20 199,3 151,76 3,100" fill="url(#hero-prism-2-light)"/>
+        <polygon class="hero-prism-corner" points="38,20 199,3 151,76 3,100" fill="url(#hero-prism-2-bounce)"/>
+        <g filter="url(#hero-prism-2-halo)" opacity=".36">
+          <polyline points="13.5,76 38,20 150.7,8.100000000000001" fill="none" stroke="url(#hero-prism-2-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="184.6,24.900000000000006 151,76 47.400000000000006,92.8" fill="none" stroke="url(#hero-prism-2-emerald-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-tip">
+          <polyline points="13.5,76 38,20 150.7,8.100000000000001" fill="none" stroke="url(#hero-prism-2-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="184.6,24.900000000000006 151,76 47.400000000000006,92.8" fill="none" stroke="url(#hero-prism-2-emerald-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-core" fill="none" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="36.425,23.6 38,20 45.245,19.235" stroke="url(#hero-prism-2-rim)" vector-effect="non-scaling-stroke"/>
+          <polyline points="153.16,72.715 151,76 144.34,77.08" stroke="url(#hero-prism-2-emerald-rim)" vector-effect="non-scaling-stroke"/>
+        </g>
+      </g>
+    </svg></g><g transform="translate(-165 435) rotate(-14 130 70)" opacity="0.48"><svg width="260" height="140" class="hero-prism" viewBox="0 0 208 112" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="hero-prism-10-front" gradientUnits="userSpaceOnUse" x1="55" y1="8" x2="148" y2="103"><stop offset="0" stop-color="#657aff" stop-opacity="0.52"/><stop offset=".29" stop-color="#39308e" stop-opacity="0.43"/><stop offset=".61" stop-color="#15243c" stop-opacity=".36"/><stop offset="1" stop-color="#39308e" stop-opacity="0.36"/></linearGradient>
+        <linearGradient id="hero-prism-10-side" gradientUnits="userSpaceOnUse" x1="55" y1="8" x2="148" y2="103"><stop offset="0" stop-color="#39308e" stop-opacity=".44"/><stop offset=".45" stop-color="#09152b" stop-opacity=".76"/><stop offset="1" stop-color="#9256ff" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="hero-prism-10-edge" gradientUnits="userSpaceOnUse" x1="55" y1="8" x2="148" y2="103"><stop offset="0" stop-color="#657aff" stop-opacity=".52"/><stop offset=".48" stop-color="#39308e" stop-opacity=".23"/><stop offset="1" stop-color="#9256ff" stop-opacity=".48"/></linearGradient>
+        <radialGradient id="hero-prism-10-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(106.884 -4.988 -24.072 47.218 55.000 8.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#c2c3ff" stop-opacity=".76"/><stop offset=".035" stop-color="#c2c3ff" stop-opacity=".70"/><stop offset=".12" stop-color="#657aff" stop-opacity=".69"/><stop offset=".30" stop-color="#657aff" stop-opacity=".39"/><stop offset=".58" stop-color="#657aff" stop-opacity=".13"/><stop offset=".83" stop-color="#657aff" stop-opacity=".035"/><stop offset="1" stop-color="#657aff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-10-bounce" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-104.878 5.063 27.318 -48.885 148.000 103.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#d1b7ff" stop-opacity=".76"/><stop offset=".035" stop-color="#d1b7ff" stop-opacity=".70"/><stop offset=".12" stop-color="#9256ff" stop-opacity=".69"/><stop offset=".30" stop-color="#9256ff" stop-opacity=".39"/><stop offset=".58" stop-color="#9256ff" stop-opacity=".13"/><stop offset=".83" stop-color="#9256ff" stop-opacity=".035"/><stop offset="1" stop-color="#9256ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-10-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(106.884 -4.988 -24.072 47.218 55.000 8.000)"><stop offset="0" stop-color="#c2c3ff" stop-opacity=".82"/><stop offset=".045" stop-color="#c2c3ff" stop-opacity=".78"/><stop offset=".18" stop-color="#657aff" stop-opacity=".86"/><stop offset=".47" stop-color="#657aff" stop-opacity=".53"/><stop offset=".82" stop-color="#657aff" stop-opacity=".13"/><stop offset="1" stop-color="#657aff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-10-secondary-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-104.878 5.063 27.318 -48.885 148.000 103.000)"><stop offset="0" stop-color="#d1b7ff" stop-opacity=".82"/><stop offset=".045" stop-color="#d1b7ff" stop-opacity=".78"/><stop offset=".18" stop-color="#9256ff" stop-opacity=".86"/><stop offset=".47" stop-color="#9256ff" stop-opacity=".53"/><stop offset=".82" stop-color="#9256ff" stop-opacity=".13"/><stop offset="1" stop-color="#9256ff" stop-opacity="0"/></radialGradient>
+        <filter id="hero-prism-10-halo" x="-45%" y="-65%" width="190%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <g class="hero-prism-material">
+      <polygon points="55,8 205,1 148,103 3,110" fill="url(#hero-prism-10-front)"/>
+      
+      <polygon points="55,8 205,1 148,103 3,110" fill="none" stroke="url(#hero-prism-10-edge)" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="hero-prism-reflection">
+        <polygon class="hero-prism-corner" points="55,8 205,1 148,103 3,110" fill="url(#hero-prism-10-light)"/>
+        <polygon class="hero-prism-corner" points="55,8 205,1 148,103 3,110" fill="url(#hero-prism-10-bounce)"/>
+        <g filter="url(#hero-prism-10-halo)" opacity=".36">
+          <polyline points="18.6,79.39999999999999 55,8 160,3.1000000000000005" fill="none" stroke="url(#hero-prism-10-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="187.9,31.60000000000001 148,103 46.5,107.9" fill="none" stroke="url(#hero-prism-10-secondary-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-tip">
+          <polyline points="18.6,79.39999999999999 55,8 160,3.1000000000000005" fill="none" stroke="url(#hero-prism-10-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="187.9,31.60000000000001 148,103 46.5,107.9" fill="none" stroke="url(#hero-prism-10-secondary-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-core" fill="none" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="52.66,12.59 55,8 61.75,7.685" stroke="url(#hero-prism-10-rim)" vector-effect="non-scaling-stroke"/>
+          <polyline points="150.565,98.41 148,103 141.475,103.315" stroke="url(#hero-prism-10-secondary-rim)" vector-effect="non-scaling-stroke"/>
+        </g>
+      </g>
+    </svg></g><g transform="translate(1330 470) rotate(-17 90 45)" opacity="0.48"><svg width="180" height="90" class="hero-prism" viewBox="0 0 208 112" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="hero-prism-11-front" gradientUnits="userSpaceOnUse" x1="38" y1="20" x2="151" y2="76"><stop offset="0" stop-color="#3d9dff" stop-opacity="0.33"/><stop offset=".29" stop-color="#244eaa" stop-opacity="0.31"/><stop offset=".61" stop-color="#15243c" stop-opacity=".36"/><stop offset="1" stop-color="#124c39" stop-opacity="0.24"/></linearGradient>
+        <linearGradient id="hero-prism-11-side" gradientUnits="userSpaceOnUse" x1="38" y1="20" x2="151" y2="76"><stop offset="0" stop-color="#244eaa" stop-opacity=".44"/><stop offset=".45" stop-color="#09152b" stop-opacity=".76"/><stop offset="1" stop-color="#28ff9c" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="hero-prism-11-edge" gradientUnits="userSpaceOnUse" x1="38" y1="20" x2="151" y2="76"><stop offset="0" stop-color="#3d9dff" stop-opacity=".52"/><stop offset=".48" stop-color="#244eaa" stop-opacity=".23"/><stop offset="1" stop-color="#28ff9c" stop-opacity=".48"/></linearGradient>
+        <radialGradient id="hero-prism-11-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(104.420 -11.026 -23.247 53.137 38.000 20.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#acd5ff" stop-opacity=".76"/><stop offset=".035" stop-color="#acd5ff" stop-opacity=".70"/><stop offset=".12" stop-color="#3d9dff" stop-opacity=".69"/><stop offset=".30" stop-color="#3d9dff" stop-opacity=".39"/><stop offset=".58" stop-color="#3d9dff" stop-opacity=".13"/><stop offset=".83" stop-color="#3d9dff" stop-opacity=".035"/><stop offset="1" stop-color="#3d9dff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-11-bounce" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-108.582 17.608 32.964 -50.133 151.000 76.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#a0ffd2" stop-opacity=".76"/><stop offset=".035" stop-color="#a0ffd2" stop-opacity=".70"/><stop offset=".12" stop-color="#28ff9c" stop-opacity=".69"/><stop offset=".30" stop-color="#28ff9c" stop-opacity=".39"/><stop offset=".58" stop-color="#28ff9c" stop-opacity=".13"/><stop offset=".83" stop-color="#28ff9c" stop-opacity=".035"/><stop offset="1" stop-color="#28ff9c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-11-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(104.420 -11.026 -23.247 53.137 38.000 20.000)"><stop offset="0" stop-color="#acd5ff" stop-opacity=".82"/><stop offset=".045" stop-color="#acd5ff" stop-opacity=".78"/><stop offset=".18" stop-color="#3d9dff" stop-opacity=".86"/><stop offset=".47" stop-color="#3d9dff" stop-opacity=".53"/><stop offset=".82" stop-color="#3d9dff" stop-opacity=".13"/><stop offset="1" stop-color="#3d9dff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-11-emerald-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-108.582 17.608 32.964 -50.133 151.000 76.000)"><stop offset="0" stop-color="#a0ffd2" stop-opacity=".82"/><stop offset=".045" stop-color="#a0ffd2" stop-opacity=".78"/><stop offset=".18" stop-color="#28ff9c" stop-opacity=".86"/><stop offset=".47" stop-color="#28ff9c" stop-opacity=".53"/><stop offset=".82" stop-color="#28ff9c" stop-opacity=".13"/><stop offset="1" stop-color="#28ff9c" stop-opacity="0"/></radialGradient>
+        <filter id="hero-prism-11-halo" x="-45%" y="-65%" width="190%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <g class="hero-prism-material">
+      <polygon points="38,20 199,3 151,76 3,100" fill="url(#hero-prism-11-front)"/>
+      <polygon points="3,100 151,76 163,86 13,108" fill="url(#hero-prism-11-side)" stroke="#3d9dff" stroke-opacity=".18" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+      <polygon points="199,3 204,13 163,86 151,76" fill="url(#hero-prism-11-side)" stroke="#9271ff" stroke-opacity=".19" stroke-width=".65" vector-effect="non-scaling-stroke"/>
+      <polygon points="38,20 199,3 151,76 3,100" fill="none" stroke="url(#hero-prism-11-edge)" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="hero-prism-reflection">
+        <polygon class="hero-prism-corner" points="38,20 199,3 151,76 3,100" fill="url(#hero-prism-11-light)"/>
+        <polygon class="hero-prism-corner" points="38,20 199,3 151,76 3,100" fill="url(#hero-prism-11-bounce)"/>
+        <g filter="url(#hero-prism-11-halo)" opacity=".36">
+          <polyline points="13.5,76 38,20 150.7,8.100000000000001" fill="none" stroke="url(#hero-prism-11-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="184.6,24.900000000000006 151,76 47.400000000000006,92.8" fill="none" stroke="url(#hero-prism-11-emerald-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-tip">
+          <polyline points="13.5,76 38,20 150.7,8.100000000000001" fill="none" stroke="url(#hero-prism-11-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="184.6,24.900000000000006 151,76 47.400000000000006,92.8" fill="none" stroke="url(#hero-prism-11-emerald-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-core" fill="none" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="36.425,23.6 38,20 45.245,19.235" stroke="url(#hero-prism-11-rim)" vector-effect="non-scaling-stroke"/>
+          <polyline points="153.16,72.715 151,76 144.34,77.08" stroke="url(#hero-prism-11-emerald-rim)" vector-effect="non-scaling-stroke"/>
+        </g>
+      </g>
+    </svg></g><g transform="translate(1175 740) rotate(-9 210 105)" opacity="0.65"><svg width="420" height="210" class="hero-prism" viewBox="0 0 208 112" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="hero-prism-1-front" gradientUnits="userSpaceOnUse" x1="141" y1="61" x2="3" y2="16"><stop offset="0" stop-color="#3d9dff" stop-opacity="0.52"/><stop offset=".29" stop-color="#244eaa" stop-opacity="0.43"/><stop offset=".61" stop-color="#15243c" stop-opacity=".36"/><stop offset="1" stop-color="#124c39" stop-opacity="0.36"/></linearGradient>
+        <linearGradient id="hero-prism-1-side" gradientUnits="userSpaceOnUse" x1="141" y1="61" x2="3" y2="16"><stop offset="0" stop-color="#244eaa" stop-opacity=".44"/><stop offset=".45" stop-color="#09152b" stop-opacity=".76"/><stop offset="1" stop-color="#28ff9c" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="hero-prism-1-edge" gradientUnits="userSpaceOnUse" x1="141" y1="61" x2="3" y2="16"><stop offset="0" stop-color="#3d9dff" stop-opacity=".52"/><stop offset=".48" stop-color="#244eaa" stop-opacity=".23"/><stop offset="1" stop-color="#28ff9c" stop-opacity=".48"/></linearGradient>
+        <radialGradient id="hero-prism-1-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-103.109 28.593 31.565 -42.576 141.000 61.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#acd5ff" stop-opacity=".76"/><stop offset=".035" stop-color="#acd5ff" stop-opacity=".70"/><stop offset=".12" stop-color="#3d9dff" stop-opacity=".69"/><stop offset=".30" stop-color="#3d9dff" stop-opacity=".39"/><stop offset=".58" stop-color="#3d9dff" stop-opacity=".13"/><stop offset=".83" stop-color="#3d9dff" stop-opacity=".035"/><stop offset="1" stop-color="#3d9dff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-1-bounce" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(104.730 -7.522 13.253 54.409 3.000 16.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#a0ffd2" stop-opacity=".76"/><stop offset=".035" stop-color="#a0ffd2" stop-opacity=".70"/><stop offset=".12" stop-color="#28ff9c" stop-opacity=".69"/><stop offset=".30" stop-color="#28ff9c" stop-opacity=".39"/><stop offset=".58" stop-color="#28ff9c" stop-opacity=".13"/><stop offset=".83" stop-color="#28ff9c" stop-opacity=".035"/><stop offset="1" stop-color="#28ff9c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-1-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-103.109 28.593 31.565 -42.576 141.000 61.000)"><stop offset="0" stop-color="#acd5ff" stop-opacity=".82"/><stop offset=".045" stop-color="#acd5ff" stop-opacity=".78"/><stop offset=".18" stop-color="#3d9dff" stop-opacity=".86"/><stop offset=".47" stop-color="#3d9dff" stop-opacity=".53"/><stop offset=".82" stop-color="#3d9dff" stop-opacity=".13"/><stop offset="1" stop-color="#3d9dff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-1-emerald-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(104.730 -7.522 13.253 54.409 3.000 16.000)"><stop offset="0" stop-color="#a0ffd2" stop-opacity=".82"/><stop offset=".045" stop-color="#a0ffd2" stop-opacity=".78"/><stop offset=".18" stop-color="#28ff9c" stop-opacity=".86"/><stop offset=".47" stop-color="#28ff9c" stop-opacity=".53"/><stop offset=".82" stop-color="#28ff9c" stop-opacity=".13"/><stop offset="1" stop-color="#28ff9c" stop-opacity="0"/></radialGradient>
+        <filter id="hero-prism-1-halo" x="-45%" y="-65%" width="190%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <g class="hero-prism-material">
+      <polygon points="3,16 184,3 141,61 22,94" fill="url(#hero-prism-1-front)"/>
+      <polygon points="22,94 141,61 189,39 159,108" fill="url(#hero-prism-1-side)" stroke="#3d9dff" stroke-opacity=".18" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+      <polygon points="184,3 201,14 189,39 141,61" fill="url(#hero-prism-1-side)" stroke="#9271ff" stroke-opacity=".19" stroke-width=".65" vector-effect="non-scaling-stroke"/>
+      <polygon points="3,16 184,3 141,61 22,94" fill="none" stroke="url(#hero-prism-1-edge)" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="hero-prism-reflection">
+        <polygon class="hero-prism-corner" points="3,16 184,3 141,61 22,94" fill="url(#hero-prism-1-light)"/>
+        <polygon class="hero-prism-corner" points="3,16 184,3 141,61 22,94" fill="url(#hero-prism-1-bounce)"/>
+        <g filter="url(#hero-prism-1-halo)" opacity=".36">
+          <polyline points="171.1,20.400000000000006 141,61 57.7,84.1" fill="none" stroke="url(#hero-prism-1-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="16.299999999999997,70.6 3,16 129.7,6.9" fill="none" stroke="url(#hero-prism-1-emerald-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-tip">
+          <polyline points="171.1,20.400000000000006 141,61 57.7,84.1" fill="none" stroke="url(#hero-prism-1-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="16.299999999999997,70.6 3,16 129.7,6.9" fill="none" stroke="url(#hero-prism-1-emerald-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-core" fill="none" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="142.935,58.39 141,61 135.645,62.485" stroke="url(#hero-prism-1-rim)" vector-effect="non-scaling-stroke"/>
+          <polyline points="3.855,19.509999999999998 3,16 11.145,15.415" stroke="url(#hero-prism-1-emerald-rim)" vector-effect="non-scaling-stroke"/>
+        </g>
+      </g>
+    </svg></g><g transform="translate(-170 760) rotate(16 175 82.5)" opacity="0.48"><svg width="350" height="165" class="hero-prism" viewBox="0 0 208 112" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="hero-prism-7-front" gradientUnits="userSpaceOnUse" x1="168" y1="106" x2="37" y2="4"><stop offset="0" stop-color="#8860ff" stop-opacity="0.52"/><stop offset=".29" stop-color="#57267d" stop-opacity="0.43"/><stop offset=".61" stop-color="#15243c" stop-opacity=".36"/><stop offset="1" stop-color="#57267d" stop-opacity="0.36"/></linearGradient>
+        <linearGradient id="hero-prism-7-side" gradientUnits="userSpaceOnUse" x1="168" y1="106" x2="37" y2="4"><stop offset="0" stop-color="#57267d" stop-opacity=".44"/><stop offset=".45" stop-color="#09152b" stop-opacity=".76"/><stop offset="1" stop-color="#b44bfa" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="hero-prism-7-edge" gradientUnits="userSpaceOnUse" x1="168" y1="106" x2="37" y2="4"><stop offset="0" stop-color="#8860ff" stop-opacity=".52"/><stop offset=".48" stop-color="#57267d" stop-opacity=".23"/><stop offset="1" stop-color="#b44bfa" stop-opacity=".48"/></linearGradient>
+        <radialGradient id="hero-prism-7-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-107.000 0.000 17.639 -49.978 168.000 106.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#d2baff" stop-opacity=".76"/><stop offset=".035" stop-color="#d2baff" stop-opacity=".70"/><stop offset=".12" stop-color="#8860ff" stop-opacity=".69"/><stop offset=".30" stop-color="#8860ff" stop-opacity=".39"/><stop offset=".58" stop-color="#8860ff" stop-opacity=".13"/><stop offset=".83" stop-color="#8860ff" stop-opacity=".035"/><stop offset="1" stop-color="#8860ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-7-bounce" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(105.000 0.000 -17.709 53.126 37.000 4.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#e0b4fd" stop-opacity=".76"/><stop offset=".035" stop-color="#e0b4fd" stop-opacity=".70"/><stop offset=".12" stop-color="#b44bfa" stop-opacity=".69"/><stop offset=".30" stop-color="#b44bfa" stop-opacity=".39"/><stop offset=".58" stop-color="#b44bfa" stop-opacity=".13"/><stop offset=".83" stop-color="#b44bfa" stop-opacity=".035"/><stop offset="1" stop-color="#b44bfa" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-7-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-107.000 0.000 17.639 -49.978 168.000 106.000)"><stop offset="0" stop-color="#d2baff" stop-opacity=".82"/><stop offset=".045" stop-color="#d2baff" stop-opacity=".78"/><stop offset=".18" stop-color="#8860ff" stop-opacity=".86"/><stop offset=".47" stop-color="#8860ff" stop-opacity=".53"/><stop offset=".82" stop-color="#8860ff" stop-opacity=".13"/><stop offset="1" stop-color="#8860ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-7-secondary-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(105.000 0.000 -17.709 53.126 37.000 4.000)"><stop offset="0" stop-color="#e0b4fd" stop-opacity=".82"/><stop offset=".045" stop-color="#e0b4fd" stop-opacity=".78"/><stop offset=".18" stop-color="#b44bfa" stop-opacity=".86"/><stop offset=".47" stop-color="#b44bfa" stop-opacity=".53"/><stop offset=".82" stop-color="#b44bfa" stop-opacity=".13"/><stop offset="1" stop-color="#b44bfa" stop-opacity="0"/></radialGradient>
+        <filter id="hero-prism-7-halo" x="-45%" y="-65%" width="190%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <g class="hero-prism-material">
+      <polygon points="37,4 204,4 168,106 3,106" fill="url(#hero-prism-7-front)"/>
+      
+      <polygon points="37,4 204,4 168,106 3,106" fill="none" stroke="url(#hero-prism-7-edge)" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="hero-prism-reflection">
+        <polygon class="hero-prism-corner" points="37,4 204,4 168,106 3,106" fill="url(#hero-prism-7-light)"/>
+        <polygon class="hero-prism-corner" points="37,4 204,4 168,106 3,106" fill="url(#hero-prism-7-bounce)"/>
+        <g filter="url(#hero-prism-7-halo)" opacity=".36">
+          <polyline points="193.2,34.60000000000001 168,106 52.500000000000014,106" fill="none" stroke="url(#hero-prism-7-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="13.200000000000003,75.39999999999999 37,4 153.89999999999998,4" fill="none" stroke="url(#hero-prism-7-secondary-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-tip">
+          <polyline points="193.2,34.60000000000001 168,106 52.500000000000014,106" fill="none" stroke="url(#hero-prism-7-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="13.200000000000003,75.39999999999999 37,4 153.89999999999998,4" fill="none" stroke="url(#hero-prism-7-secondary-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-core" fill="none" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="169.62,101.41 168,106 160.575,106" stroke="url(#hero-prism-7-rim)" vector-effect="non-scaling-stroke"/>
+          <polyline points="35.47,8.59 37,4 44.515,4" stroke="url(#hero-prism-7-secondary-rim)" vector-effect="non-scaling-stroke"/>
+        </g>
+      </g>
+    </svg></g><g transform="translate(1395 680) rotate(-15 57.5 32.5)" opacity="0.48"><svg width="115" height="65" class="hero-prism" viewBox="0 0 208 112" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="hero-prism-13-front" gradientUnits="userSpaceOnUse" x1="18" y1="13" x2="165" y2="83"><stop offset="0" stop-color="#25bfff" stop-opacity="0.33"/><stop offset=".29" stop-color="#245caa" stop-opacity="0.31"/><stop offset=".61" stop-color="#15243c" stop-opacity=".36"/><stop offset="1" stop-color="#124c39" stop-opacity="0.24"/></linearGradient>
+        <linearGradient id="hero-prism-13-side" gradientUnits="userSpaceOnUse" x1="18" y1="13" x2="165" y2="83"><stop offset="0" stop-color="#245caa" stop-opacity=".44"/><stop offset=".45" stop-color="#09152b" stop-opacity=".76"/><stop offset="1" stop-color="#28ff9c" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="hero-prism-13-edge" gradientUnits="userSpaceOnUse" x1="18" y1="13" x2="165" y2="83"><stop offset="0" stop-color="#25bfff" stop-opacity=".52"/><stop offset=".48" stop-color="#245caa" stop-opacity=".23"/><stop offset="1" stop-color="#28ff9c" stop-opacity=".48"/></linearGradient>
+        <radialGradient id="hero-prism-13-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(104.831 -5.956 -10.315 57.075 18.000 13.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#9fe4ff" stop-opacity=".76"/><stop offset=".035" stop-color="#9fe4ff" stop-opacity=".70"/><stop offset=".12" stop-color="#25bfff" stop-opacity=".69"/><stop offset=".30" stop-color="#25bfff" stop-opacity=".39"/><stop offset=".58" stop-color="#25bfff" stop-opacity=".13"/><stop offset=".83" stop-color="#25bfff" stop-opacity=".035"/><stop offset="1" stop-color="#25bfff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-13-bounce" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-109.648 8.799 20.448 -56.408 165.000 83.000)" color-interpolation="sRGB"><stop offset="0" stop-color="#a0ffd2" stop-opacity=".76"/><stop offset=".035" stop-color="#a0ffd2" stop-opacity=".70"/><stop offset=".12" stop-color="#28ff9c" stop-opacity=".69"/><stop offset=".30" stop-color="#28ff9c" stop-opacity=".39"/><stop offset=".58" stop-color="#28ff9c" stop-opacity=".13"/><stop offset=".83" stop-color="#28ff9c" stop-opacity=".035"/><stop offset="1" stop-color="#28ff9c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-13-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(104.831 -5.956 -10.315 57.075 18.000 13.000)"><stop offset="0" stop-color="#9fe4ff" stop-opacity=".82"/><stop offset=".045" stop-color="#9fe4ff" stop-opacity=".78"/><stop offset=".18" stop-color="#25bfff" stop-opacity=".86"/><stop offset=".47" stop-color="#25bfff" stop-opacity=".53"/><stop offset=".82" stop-color="#25bfff" stop-opacity=".13"/><stop offset="1" stop-color="#25bfff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hero-prism-13-emerald-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-109.648 8.799 20.448 -56.408 165.000 83.000)"><stop offset="0" stop-color="#a0ffd2" stop-opacity=".82"/><stop offset=".045" stop-color="#a0ffd2" stop-opacity=".78"/><stop offset=".18" stop-color="#28ff9c" stop-opacity=".86"/><stop offset=".47" stop-color="#28ff9c" stop-opacity=".53"/><stop offset=".82" stop-color="#28ff9c" stop-opacity=".13"/><stop offset="1" stop-color="#28ff9c" stop-opacity="0"/></radialGradient>
+        <filter id="hero-prism-13-halo" x="-45%" y="-65%" width="190%" height="230%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <g class="hero-prism-material">
+      <polygon points="18,13 194,3 165,83 3,96" fill="url(#hero-prism-13-front)"/>
+      <polygon points="3,96 165,83 175,94 12,108" fill="url(#hero-prism-13-side)" stroke="#25bfff" stroke-opacity=".18" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+      <polygon points="194,3 201,12 175,94 165,83" fill="url(#hero-prism-13-side)" stroke="#657aff" stroke-opacity=".19" stroke-width=".65" vector-effect="non-scaling-stroke"/>
+      <polygon points="18,13 194,3 165,83 3,96" fill="none" stroke="url(#hero-prism-13-edge)" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="hero-prism-reflection">
+        <polygon class="hero-prism-corner" points="18,13 194,3 165,83 3,96" fill="url(#hero-prism-13-light)"/>
+        <polygon class="hero-prism-corner" points="18,13 194,3 165,83 3,96" fill="url(#hero-prism-13-bounce)"/>
+        <g filter="url(#hero-prism-13-halo)" opacity=".36">
+          <polyline points="7.5,71.1 18,13 141.2,6" fill="none" stroke="url(#hero-prism-13-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="185.3,27 165,83 51.60000000000001,92.1" fill="none" stroke="url(#hero-prism-13-emerald-rim)" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-tip">
+          <polyline points="7.5,71.1 18,13 141.2,6" fill="none" stroke="url(#hero-prism-13-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="185.3,27 165,83 51.60000000000001,92.1" fill="none" stroke="url(#hero-prism-13-emerald-rim)" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </g>
+        <g class="hero-prism-core" fill="none" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="17.325,16.735 18,13 25.92,12.55" stroke="url(#hero-prism-13-rim)" vector-effect="non-scaling-stroke"/>
+          <polyline points="166.305,79.4 165,83 157.71,83.585" stroke="url(#hero-prism-13-emerald-rim)" vector-effect="non-scaling-stroke"/>
+        </g>
+      </g>
+    </svg></g></svg>
