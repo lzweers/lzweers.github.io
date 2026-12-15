@@ -93,20 +93,20 @@
       }
       allJumps.forEach(el => { if(el === jumps[index]) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current"); });
       const count = `${pad(index + 1)} / ${pad(slides.length)}`;
-      get("[data-hero-topline]").textContent = d.topline;
-      get("[data-hero-meta]").textContent = d.state;
       get("[data-hero-count]").textContent = count;
-      get("[data-hero-caption]").textContent = d.caption;
-      const primary = get("[data-hero-primary-cta]"), secondary = get("[data-hero-secondary-cta]");
-      primary.href = slide.getAttribute("href");
-      primary.firstChild.textContent = d.primaryLabel + " ";
-      secondary.hidden = !d.secondaryHref;
-      if (d.secondaryHref) { secondary.href = d.secondaryHref; secondary.firstChild.textContent = d.secondaryLabel + " "; }
+      // Keep conceptual artwork distinguishable from real software screenshots.
+      const qualifier = d.state === "KONZEPTGRAFIK" ? " · Konzept" : d.state === "ILLUSTRATION" ? " · Illustration" : "";
+      get("[data-hero-caption]").textContent = d.caption + qualifier;
+      const kind = get("[data-hero-kind]");
+      if (kind) {
+        kind.hidden = !qualifier;
+        kind.textContent = qualifier ? qualifier.slice(3) : "";
+      }
       if (manual) get("[data-hero-announcement]").textContent = d.topline + ", " + d.state + ", " + count;
       schedule();
     }
-    get("[data-hero-prev]").addEventListener("click", () => show(index - 1, true));
-    get("[data-hero-next]").addEventListener("click", () => show(index + 1, true));
+    get("[data-hero-prev]")?.addEventListener("click", () => show(index - 1, true));
+    get("[data-hero-next]")?.addEventListener("click", () => show(index + 1, true));
     get("[data-hero-play]").addEventListener("click", () => setPlaying(!playing));
     allJumps.forEach(el => el.addEventListener("click", () => {
       const target = jumps.indexOf(el);

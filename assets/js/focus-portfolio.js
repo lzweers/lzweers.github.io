@@ -17,15 +17,6 @@
   const applyProjects = () => {
     body.dataset.showAll=String(showAll);
     cards.forEach(card => { card.hidden = !showAll && !card.dataset.focusGroups.split(' ').includes(active); });
-    const projectTitle=body.querySelector('[data-focus-project-title]');
-    if (showAll) projectTitle.textContent='Alle ausgewählten Projekte';
-    else {
-      const accent=document.createElement('span');
-      accent.className='focus-project-accent';
-      accent.textContent=profiles[active].name;
-      projectTitle.replaceChildren('Projekte im Bereich ',accent);
-    }
-    setText('[data-focus-project-description]',showAll?'Veröffentlichte Software, Webprojekte, Game Development und ausgewählte Projektkonzepte.':profiles[active].projects);
     allButton.textContent=showAll?'Nur aktiven Schwerpunkt anzeigen':'Alle Bereiche anzeigen';
     allButton.setAttribute('aria-pressed',String(showAll));
     body.querySelector('[data-focus-status]').textContent=`${profiles[active].name} ausgewählt. ${cards.filter(card=>!card.hidden).length} Projekte sichtbar.`;
@@ -54,7 +45,6 @@
     });
   });
   body.querySelectorAll('[data-focus-step]').forEach(btn=>{btn.hidden=false;btn.addEventListener('click',()=>step(Number(btn.dataset.focusStep)));});
-  body.querySelector('[data-focus-cycle]').addEventListener('click',e=>{e.preventDefault();step(1);});
   allButton.hidden=false;allButton.addEventListener('click',()=>{showAll=!showAll;applyProjects();});
   const requested=new URLSearchParams(location.search).get('focus');
   select(Object.hasOwn(profiles,requested)?requested:'software');

@@ -2,6 +2,7 @@
   "use strict";
   const hero = document.querySelector(".hero");
   if (!hero || hero.classList.contains("has-free-drift")) return;
+  const continuum = document.body.classList.contains("aurora-continuum");
   // Motion tuning: pixels per second, independent of the slideshow.
   const DRIFT_SPEED_SCALE = 0.82;
   const ROTATION_RATE_SCALE = 1.15;
@@ -19,6 +20,7 @@
   const mobile = matchMedia("(max-width: 900px)");
   const layer = document.createElement("div");
   layer.className = "hero-drift-layer";
+  if (continuum) layer.classList.add("aurora-viewport");
   layer.setAttribute("aria-hidden", "true");
   const toggle = document.createElement("button");
   toggle.type = "button";
@@ -40,6 +42,13 @@
     { kind: "plane", w: "clamp(185px, 25vw, 440px)", h: "clamp(85px, 12vw, 208px)", x: .985, y: .14, opacity: .19, depth: .73, zone: [.88, 1, 0, .27], angle: -25, outer: true },
     { kind: "flatTip", w: "clamp(145px, 17vw, 300px)", h: "clamp(50px, 7vw, 114px)", x: .095, y: .015, opacity: .16, depth: .83, zone: [0, .22, 0, .13], angle: 8, outer: true }
   ];
+  // Four additional edge fragments; original ten and motion scales retained.
+  if (continuum) specs.push(
+    { kind: "flatTip", w: "clamp(120px, 22vw, 350px)", h: "clamp(65px, 12vw, 175px)", x: .018, y: .57, opacity: .46, depth: .72, zone: [0,.08,.42,.70], angle: -14, outer: true },
+    { kind: "shard", w: "clamp(90px, 14vw, 215px)", h: "clamp(45px, 7vw, 103px)", x: .96, y: .57, opacity: .52, depth: 1.04, zone: [.91,1,.43,.70], angle: -17 },
+    { kind: "flat", w: "clamp(110px, 18vw, 300px)", h: "clamp(54px, 9vw, 145px)", x: .015, y: .33, opacity: .29, depth: .66, zone: [0,.06,.25,.42], angle: -16, outer: true },
+    { kind: "plane", w: "clamp(85px, 11vw, 165px)", h: "clamp(38px, 5vw, 76px)", x: .985, y: .76, opacity: .30, depth: .94, zone: [.95,1,.71,.82], angle: -15 }
+  );
   const geometry = {
     flat: { front: "37,4 204,4 168,106 3,106", edge: "3,106 37,4 204,4", glint: [168,106] },
     flatTip: { front: "55,8 205,1 148,103 3,110", edge: "3,110 55,8 205,1", glint: [55,8] },
@@ -54,10 +63,10 @@
     rose: ["#8860ff", "#57267d", "#b44bfa", "#f5e5ff"],
     blue: ["#3d9dff", "#244eaa", "#9271ff", "#e0f0ff"]
   };
-  const materialOrder = ["cyan", "blue", "blue", "rose", "cyan", "blue", "violet", "rose", "blue", "cyan"];
+  const materialOrder = ["cyan", "blue", "blue", "rose", "cyan", "blue", "violet", "rose", "blue", "cyan", "violet", "blue", "rose", "cyan"];
   // Emerald reflections on selected pieces only; the original blue/violet light
   // stays on the primary corner. Stable across all three portfolio focuses.
-  const emeraldPieces = new Set([1, 2, 3, 5]);
+  const emeraldPieces = new Set([1, 2, 3, 5, 11, 13]);
   const emerald = { rim: "#28ff9c", glint: "#d8ffec" };
   function makeGlass(kind, i) {
     const g = geometry[kind], id = `hero-prism-${i}`;
@@ -144,6 +153,7 @@
     node.dataset.dimension = geometry[spec.kind].side ? "3d" : "2d";
     node.dataset.prismDepth = spec.outer ? "outer" : "foreground";
     if (i >= 8) node.dataset.prismDepth = "ambient";
+    if (continuum && [0, 1, 11].includes(i)) node.dataset.mobileDrift = "true";
     node.style.setProperty("--drift-width", spec.w);
     node.style.setProperty("--drift-height", spec.h);
     node.style.setProperty("--drift-opacity", spec.opacity);
@@ -181,7 +191,7 @@
       : "none";
   }
   function resize() {
-    const w = hero.clientWidth, h = hero.clientHeight;
+    const w = continuum ? layer.clientWidth : hero.clientWidth, h = continuum ? layer.clientHeight : hero.clientHeight;
     if (!w || !h || (w === width && h === height)) return;
     const oldW = width, oldH = height;
     width = w; height = h;
@@ -196,8 +206,8 @@
     if (!canRun()) { last = 0; return; }
     const dt = last ? Math.min((now - last) / 1000, .05) : 0;
     last = now;
-    const count = mobile.matches ? 2 : shapes.length;
-    for (const s of shapes.slice(0, count)) {
+    const activeShapes = mobile.matches ? (continuum ? shapes.filter(s => s.node.dataset.mobileDrift === "true") : shapes.slice(0, 2)) : shapes;
+    for (const s of activeShapes) {
       let dx = s.tx - s.x, dy = s.ty - s.y, distance = Math.hypot(dx, dy);
       if (distance < 15) { pickTarget(s); dx = s.tx - s.x; dy = s.ty - s.y; distance = Math.hypot(dx, dy); }
       const speed = s.speed * s.spec.depth * (mobile.matches ? .7 : 1);
@@ -219,18 +229,30 @@
   }
   toggle.addEventListener("click", () => {
     paused = !paused;
-    toggle.textContent = paused ? "> Hintergrund abspielen" : "II Hintergrund pausieren";
+    toggle.textContent = toggle.classList.contains("aurora-motion-link")
+      ? (paused ? "Hintergrundanimation abspielen" : "Hintergrundanimation pausieren")
+      : (paused ? "> Hintergrund abspielen" : "II Hintergrund pausieren");
     toggle.setAttribute("aria-label", paused ? "Hintergrundanimation abspielen" : "Hintergrundanimation pausieren");
     toggle.title = toggle.getAttribute("aria-label");
     sync();
   });
-  hero.prepend(layer);
-  hero.append(toggle);
+  if (continuum) {
+    document.body.prepend(layer);
+    const settings = document.querySelector("[data-aurora-motion-settings]");
+    if (settings) {
+      toggle.classList.add("aurora-motion-link");
+      toggle.textContent = "Hintergrundanimation pausieren";
+      settings.append(toggle);
+    } else document.body.append(toggle);
+  } else {
+    hero.prepend(layer);
+    hero.append(toggle);
+  }
   hero.classList.add("has-free-drift");
   resize();
-  if ("ResizeObserver" in window) new ResizeObserver(() => { resize(); sync(); }).observe(hero);
+  if ("ResizeObserver" in window) new ResizeObserver(() => { resize(); sync(); }).observe(continuum ? layer : hero);
   else window.addEventListener("resize", () => { resize(); sync(); });
-  if ("IntersectionObserver" in window) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
+  if (!continuum && "IntersectionObserver" in window) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
   document.addEventListener("visibilitychange", sync);
   reduced.addEventListener("change", sync);
   mobile.addEventListener("change", sync);
