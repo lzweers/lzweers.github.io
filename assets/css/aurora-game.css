@@ -1,0 +1,193 @@
+/* v2.12 – isolated, opt-in browser game. No changes to portfolio animation styling. */
+.aurora-game-start[hidden] {display:none!important;}
+.focus-portfolio[data-focus="interactive"] .hero-actions .aurora-game-start {gap:12px;}
+html.aurora-game-lock, body.aurora-game-active {overflow:hidden;overscroll-behavior:none;}
+.aurora-game {color-scheme:dark;position:fixed;inset:0;margin:0;padding:0;border:0;border-radius:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;color:#eff8ff;background:#081729;font:inherit;}
+.aurora-game:not([open]) {display:none!important;}
+.aurora-game::backdrop {background:#081729;}
+.aurora-game .game-shell {width:100%;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse at 2% 28%,#107a6c45,transparent 36%),radial-gradient(ellipse at 95% 70%,#145b854c,transparent 42%),radial-gradient(ellipse at 20% 93%,#6536ab40,transparent 42%),radial-gradient(ellipse at 92% 6%,#6a35ae35,transparent 36%),linear-gradient(125deg,#0b2132,#0b162a 55%,#0d2437);}
+.aurora-game[open] .game-shell {animation:aurora-game-enter .34s ease-out both;}
+@keyframes aurora-game-enter {from{opacity:0;}to{opacity:1;}}
+.aurora-game .game-hud {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(12px,2.4vh,24px) clamp(14px,3vw,48px);background:#09182b80;border-bottom:1px solid #78bfc52b;z-index:2;}
+.aurora-game .game-eyebrow {color:#b4cde1;font-size:10px;font-weight:650;letter-spacing:.18em;}
+.aurora-game .game-identity h2 {margin:3px 0 0;font-size:clamp(20px,3vw,32px);line-height:1.05;letter-spacing:-.04em;color:#eff8ff;}
+.aurora-game .game-identity em {font-style:normal;color:#a6e9e9;}
+.aurora-game .game-hud-actions {display:flex;gap:8px;align-items:center;}
+.aurora-game button {font:inherit;font-weight:600;font-size:13px;color:#e5f6ff;background:#12273d99;border:1px solid #668ca855;border-radius:5px;min-height:44px;padding:8px 13px;cursor:pointer;white-space:nowrap;}
+.aurora-game button:hover {border-color:#6bf4d9;background:#17394a;}
+.aurora-game button:focus-visible,.aurora-game .game-arena:focus-visible {outline:2px solid #79ffe1;outline-offset:-3px;}
+.aurora-game .game-arena {position:relative;min-width:0;min-height:0;overflow:hidden;touch-action:none;user-select:none;outline:none;}
+.aurora-game .game-stars {position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,#a6d9fcaa 0 1px,transparent 1.4px),radial-gradient(circle,#b4b1f0aa 0 .7px,transparent 1.3px),radial-gradient(circle,#92edddaa 0 .8px,transparent 1.4px);background-size:139px 127px,193px 167px,251px 219px;background-position:11px 19px,83px 45px,139px 93px;}
+.aurora-game .game-fragments {position:absolute;inset:0;pointer-events:none;}
+.aurora-game .game-fragment {position:absolute;top:0;left:0;display:block;pointer-events:none;will-change:transform;--drift-opacity:.93;}
+.aurora-game .game-fragment .hero-prism {display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 5px #499fcf30);}
+.aurora-game .game-ship {position:absolute;left:0;top:0;width:clamp(48px,6.1vw,86px);aspect-ratio:96/112;pointer-events:none;will-change:transform;z-index:1;filter:drop-shadow(0 4px 11px #4de8d94d);}
+.aurora-game .game-ship svg {display:block;width:100%;height:100%;overflow:visible;}
+.aurora-game .game-paused {position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;padding:14px 22px;background:#10273bed;border:1px solid #6be6d6a0;border-radius:6px;color:#eafaff;font-weight:650;pointer-events:none;}
+.aurora-game .game-paused[hidden] {display:none;}
+.aurora-game .game-instructions {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px clamp(14px,3vw,45px);padding:clamp(12px,2vh,20px) clamp(12px,3vw,48px);background:#09182bdf;border-top:1px solid #78bfc52b;z-index:2;color:#bfd0e1;font-size:12px;}
+.aurora-game .game-instructions > span {display:flex;align-items:center;gap:7px;}
+.aurora-game .game-instructions b {font-weight:600;color:#f1f8ff;}
+.aurora-game .game-instructions .game-phase {display:grid;grid-template-columns:8px auto;column-gap:8px;row-gap:2px;color:#75efcf;font-size:11px;font-weight:700;letter-spacing:.12em;}
+.aurora-game .game-phase i {width:6px;height:6px;border-radius:50%;background:#75efcf;box-shadow:0 0 8px #75efcf;}
+.aurora-game .game-phase small {grid-column:2;font-weight:400;letter-spacing:0;font-size:11px;color:#bfd0e1;}
+.aurora-game kbd {display:inline-flex;align-items:center;justify-content:center;min-width:23px;min-height:22px;padding:2px 5px;border:1px solid #96c3d17a;border-radius:3px;background:#10283b;color:#e4faff;font-family:inherit;font-size:11px;font-weight:600;line-height:1.1;}
+.aurora-game .game-keys {display:inline-flex;gap:3px;}
+.aurora-game .game-instructions svg {width:19px;height:22px;fill:none;stroke:#a7dce5;stroke-width:1.5;}
+@media(max-width:600px) {
+ .aurora-game .game-hud {padding:10px 12px;gap:6px;}
+ .aurora-game .game-eyebrow {font-size:8px;letter-spacing:.08em;}
+ .aurora-game .game-hud-actions {gap:5px;}
+ .aurora-game button {font-size:11px;padding:6px 8px;}
+ .aurora-game .game-hud-actions kbd {display:none;}
+ .aurora-game .game-instructions {font-size:11px;gap:7px 12px;padding:10px 8px;}
+ .aurora-game .game-instructions .game-phase {display:none;}
+ .aurora-game .game-instructions > span {gap:4px;}
+}
+@media(max-height:400px) {
+ .aurora-game .game-hud {padding-block:5px;}
+ .aurora-game .game-instructions {padding-block:5px;gap:5px 12px;}
+ .aurora-game .game-instructions .game-phase {display:none;}
+ .aurora-game .game-ship {width:48px;}
+}
+@media(prefers-reduced-motion:reduce) {.aurora-game[open] .game-shell {animation:none;}}
+
+/* v2.13 – combat HUD and bounded, game-only effects. */
+.aurora-game .game-score {display:grid;gap:3px;min-width:110px;padding:7px 15px;border:1px solid #6be6d655;border-radius:6px;background:#10273b80;}
+.aurora-game .game-score output {font-size:clamp(20px,3vw,30px);line-height:1;font-weight:750;color:#e8fff9;font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+.aurora-game .game-identity {text-align:center;}
+.aurora-game .game-effects {position:absolute;inset:0;pointer-events:none;z-index:1;}
+.aurora-game .game-laser {position:absolute;left:0;top:0;width:4px;height:24px;border-radius:50%;background:linear-gradient(to bottom,#edffff,#76ffdf 38%,#42d1ff80 75%,transparent);box-shadow:0 0 8px #46f6dcb0;will-change:transform;}
+.aurora-game .game-spark {position:absolute;left:0;top:0;width:4px;height:5px;border-radius:1px;background:var(--spark-color);box-shadow:0 0 5px var(--spark-color);will-change:transform,opacity;}
+.aurora-game .game-fragment.is-hit .hero-prism {filter:brightness(1.42) drop-shadow(0 1px 5px #8ce9e666);}
+@media(max-width:600px) {
+ .aurora-game .game-score {min-width:0;padding:5px 8px;}
+ .aurora-game .game-score output {font-size:18px;}
+ .aurora-game .game-identity h2 {font-size:clamp(14px,4vw,20px);}
+ .aurora-game .game-identity .game-eyebrow {display:none;}
+ .aurora-game .game-instructions {gap:5px 10px;}
+}
+@media(max-width:360px) {.aurora-game .game-identity {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}}
+
+/* v2.14 – only the modal game. Enemy art is vector geometry, no external assets. */
+.aurora-game .game-enemies {position:absolute;inset:0;pointer-events:none;}
+.aurora-game .game-enemy {position:absolute;top:0;left:0;aspect-ratio:100/76;will-change:transform;filter:drop-shadow(0 0 8px #9267f064);}
+.aurora-game .game-enemy[hidden],.aurora-game .game-crash[hidden] {display:none;}
+.aurora-game .game-enemy svg {display:block;width:100%;height:100%;}
+.aurora-game .game-enemy.is-hit svg {filter:brightness(1.65);}
+.aurora-game .game-enemy-hp {position:absolute;top:-8px;left:20%;width:60%;height:3px;background:#1f2942;border-radius:4px;overflow:hidden;}
+.aurora-game .game-enemy-hp::after {content:"";display:block;width:100%;height:100%;background:#c59afa;}
+.aurora-game .game-enemy[data-hp="4"] .game-enemy-hp::after {width:80%;}
+.aurora-game .game-enemy[data-hp="3"] .game-enemy-hp::after {width:60%;}
+.aurora-game .game-enemy[data-hp="2"] .game-enemy-hp::after {width:40%;}
+.aurora-game .game-enemy[data-hp="1"] .game-enemy-hp::after {width:20%;}
+.aurora-game .game-enemy-laser {position:absolute;top:0;left:0;width:6px;height:18px;border-radius:60%;background:linear-gradient(#ba65f240,#d897ff,#ffdcff);box-shadow:0 0 10px #d281ff;will-change:transform;}
+.aurora-game .game-crash {position:absolute;top:0;left:0;width:clamp(54px,7vw,100px);aspect-ratio:1;pointer-events:none;z-index:2;}
+.aurora-game .game-crash::after {content:"";display:block;width:100%;height:100%;border-radius:50%;border:2px solid #ffc1af;box-shadow:0 0 14px #f68f8e90,inset 0 0 12px #f68f8e60;transform:scale(var(--crash-scale,1));}
+.aurora-game .game-ship.is-invulnerable {opacity:.65;}
+.aurora-game .game-ship.is-crashed {opacity:.9;filter:brightness(1.65) drop-shadow(0 0 14px #ff8e9b);}
+@media(prefers-reduced-motion:reduce) {.aurora-game .game-crash::after {transform:none;}}
+
+/* v2.15 – defense HUD and simulation-timed destruction effects. */
+.aurora-game .game-hud {display:grid;grid-template-columns:1fr auto 1fr auto;}
+.aurora-game .game-score {justify-self:start;}
+.aurora-game .game-defense {display:flex;justify-self:end;align-items:center;gap:12px;}
+.aurora-game .game-life {display:grid;gap:5px;min-width:100px;}
+.aurora-game .game-life-line {display:flex;align-items:center;gap:8px;}
+.aurora-game .game-life-line output {font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.aurora-game .game-life-segments {display:flex;gap:4px;}
+.aurora-game .game-life-segments i {display:block;width:21px;height:11px;transform:skewX(-18deg);border:1px solid #78f4e3;background:linear-gradient(125deg,#a1f7e5,#25b99f);box-shadow:0 0 8px #48dec44d;border-radius:2px;}
+.aurora-game .game-life-segments i.is-lost {background:#16283b;border-color:#58758b66;box-shadow:none;}
+.aurora-game button.game-shield-button {display:flex;align-items:center;text-align:left;gap:9px;min-width:120px;padding:7px 10px;border-color:#5ad8d566;}
+.aurora-game .game-shield-button svg {width:23px;height:23px;fill:none;stroke:#80f4e6;stroke-width:1.6;}
+.aurora-game .game-shield-button > span {display:grid;gap:3px;flex:1;}
+.aurora-game .game-shield-button output {font-size:12px;line-height:1.2;font-variant-numeric:tabular-nums;min-width:66px;}
+.aurora-game .game-shield-button:disabled {cursor:default;background:#102338;}
+.aurora-game .game-shield-button[data-state="active"] {border-color:#72ffeb;box-shadow:0 0 12px #42e7d34d;}
+.aurora-game .game-shield-button[data-state="cooldown"] svg {stroke:#8da7ba;}
+.aurora-game .game-shield-meter {display:block;height:3px;width:100%;border-radius:2px;background:#233d52;overflow:hidden;}
+.aurora-game .game-shield-meter::after {content:"";display:block;width:var(--charge,100%);height:100%;background:#79edda;}
+.aurora-game .game-shield {position:absolute;top:0;left:0;width:clamp(72px,9vw,125px);aspect-ratio:1;border:1.5px solid #a2fff1;border-radius:50%;background:radial-gradient(circle,transparent 35%,#37e9e20c 54%,#58eadc42 84%,#8bf7ed65);box-shadow:0 0 18px #42e7d355,inset 0 0 14px #4bd7e055;z-index:2;pointer-events:none;}
+.aurora-game .game-shield[hidden],.aurora-game .game-over[hidden] {display:none!important;}
+.aurora-game .game-shard {will-change:transform,opacity;}
+.aurora-game .game-shard .hero-prism {filter:drop-shadow(0 0 3px #8ce9e633);}
+.aurora-game .game-drone-debris {position:absolute;top:0;left:0;aspect-ratio:100/76;pointer-events:none;will-change:transform,opacity;}
+.aurora-game .game-drone-debris svg {display:block;width:100%;height:100%;}
+.aurora-game .game-shockwave {position:absolute;top:0;left:0;aspect-ratio:1;pointer-events:none;will-change:transform,opacity;}
+.aurora-game .game-shockwave::after {content:"";display:block;width:100%;height:100%;border-radius:50%;border:1.5px solid var(--wave-color);box-shadow:0 0 12px var(--wave-color);transform:scale(var(--wave-scale,1));}
+.aurora-game .game-over {position:absolute;z-index:4;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;background:#081729b8;}
+.aurora-game .game-over h2 {margin:0;color:#e8faff;font-size:clamp(32px,6vw,64px);line-height:1;}
+.aurora-game .game-over p {margin:0;color:#c0d8e6;}
+.aurora-game .game-over strong {display:block;margin-top:8px;font-size:26px;color:#75efcf;font-variant-numeric:tabular-nums;}
+.aurora-game .game-over button {border-color:#76edda;background:#11443f;}
+@media(max-width:900px) {.aurora-game .game-hud {grid-template-columns:auto 1fr auto;gap:8px;}.aurora-game .game-identity {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}.aurora-game .game-defense {gap:8px;}}
+@media(max-width:600px) {.aurora-game .game-hud {grid-template-columns:1fr auto;gap:8px;}.aurora-game .game-defense {grid-row:2;grid-column:1/-1;justify-self:stretch;justify-content:space-between;}.aurora-game .game-hud-actions {grid-column:2;grid-row:1;}.aurora-game .game-life {min-width:0;}.aurora-game .game-life-segments i {width:18px;height:9px;}.aurora-game button.game-shield-button {min-width:106px;min-height:44px;padding:5px 8px;}.aurora-game .game-shield-button svg {width:19px;height:19px;}.aurora-game .game-shield-button output {font-size:11px;}.aurora-game .game-shield {width:72px;}}
+@media(max-height:400px) and (min-width:601px) {.aurora-game .game-shield {width:72px;}}
+@media(prefers-reduced-motion:reduce) {.aurora-game .game-shockwave::after {transform:none;}}
+
+.aurora-game .game-shield-readout {display:flex;align-items:baseline;gap:3px;white-space:nowrap;min-width:112px;}
+.aurora-game .game-shield-readout output {min-width:0;}
+.aurora-game .game-shield-readout small {font-size:10px;color:#b4cde1;}
+@media(max-width:600px) {.aurora-game .game-shield-readout {min-width:105px;}}
+
+/* v2.16 – sound control, scoped to the game HUD. */
+.aurora-game .game-sound-button {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;}
+.aurora-game .game-sound-button svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+.aurora-game .game-sound-button .game-sound-off {display:none;}
+.aurora-game .game-sound-button[aria-pressed="false"] .game-sound-waves {display:none;}
+.aurora-game .game-sound-button[aria-pressed="false"] .game-sound-off {display:block;}
+.aurora-game .game-sound-button[aria-pressed="false"] {color:#b4cde1;}
+@media(max-width:1100px) {.aurora-game .game-identity {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}.aurora-game .game-hud {grid-template-columns:auto 1fr auto;}}
+@media(max-width:600px) {.aurora-game .game-hud {grid-template-columns:1fr auto;}.aurora-game .game-sound-button span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}.aurora-game .game-sound-button {padding:6px;}}
+
+/* v2.17 – compact difficulty indicator, including narrow screens. */
+.aurora-game .game-level {color:#8edbda;font-size:10px;font-weight:650;letter-spacing:.1em;line-height:1.15;white-space:nowrap;}
+@media(max-width:600px){.aurora-game .game-level{font-size:9px;letter-spacing:.04em;}}
+
+/* v2.18 – shootable pickups and game-only upgrade indicators. */
+.aurora-game .game-pickups {position:absolute;inset:0;pointer-events:none;z-index:1;}
+.aurora-game .game-pickup {position:absolute;top:0;left:0;width:var(--pickup-size,54px);height:var(--pickup-size,54px);display:grid;place-items:center;border:0;background:transparent;filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 48%,transparent));will-change:transform;color:#8ef8da;}
+.aurora-game .game-pickup[data-kind="heart"] {color:#ff90b7;}
+.aurora-game .game-pickup[data-kind="shield"] {color:#6beef2;}
+.aurora-game .game-pickup[data-kind="triple"] {color:#c6a5ff;}
+.aurora-game .game-pickup svg {width:100%;height:100%;overflow:visible;}
+.aurora-game .game-pickup span {position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:750;letter-spacing:.04em;text-shadow:0 1px 3px #081729;}
+.aurora-game .game-upgrade,.aurora-game .game-notice {position:absolute;z-index:2;pointer-events:none;padding:6px 10px;border:1px solid #ac8af966;background:#101d35df;border-radius:5px;color:#dac8ff;font-size:11px;font-weight:700;letter-spacing:.05em;}
+.aurora-game .game-upgrade {top:10px;left:12px;}
+.aurora-game .game-notice {top:10px;left:50%;transform:translateX(-50%);color:#afffea;border-color:#78e6d566;white-space:nowrap;}
+.aurora-game .game-upgrade[hidden],.aurora-game .game-notice[hidden] {display:none!important;}
+.aurora-game .game-shield.is-super {border:2px solid #d5b9ff;box-shadow:0 0 18px #9a7df5aa,inset 0 0 14px #76e9ef88;}
+.aurora-game .game-laser {transform-origin:50% 100%;}
+@media(max-width:600px){.aurora-game .game-notice {top:42px;font-size:10px;}.aurora-game .game-upgrade{font-size:10px;}}
+
+/* v2.19 – free crystal pickups and Aurora Warden, game-only. */
+.aurora-game .game-boss {position:absolute;top:0;left:0;aspect-ratio:300/164;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 12px #9a6cf080);}
+.aurora-game .game-boss svg {width:100%;height:100%;display:block;overflow:visible;}
+.aurora-game .game-boss.is-hit svg {filter:brightness(1.45);}
+.aurora-game .game-boss[data-phase="2"] {filter:drop-shadow(0 0 12px #f184ff9a);}
+.aurora-game .game-boss[data-phase="2"] .warden-core {fill:#f4aeff;}
+.aurora-game .game-boss-laser {width:8px;height:22px;background:linear-gradient(#b947e640,#d58aff,#ffe0ff);}
+.aurora-game .game-boss-hud {position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(380px,58%);z-index:2;pointer-events:none;display:grid;gap:5px;color:#e8d8ff;text-shadow:0 1px 5px #081729;}
+.aurora-game .game-boss-hud[hidden] {display:none!important;}
+.aurora-game .game-boss-hud>div {display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;letter-spacing:.08em;}
+.aurora-game .game-boss-hud progress {width:100%;height:7px;appearance:none;border:0;border-radius:6px;overflow:hidden;background:#302943;color:#be8eff;}
+.aurora-game .game-boss-hud progress::-webkit-progress-bar {background:#302943;}
+.aurora-game .game-boss-hud progress::-webkit-progress-value {background:linear-gradient(90deg,#6de4d9,#bc82f3);}
+.aurora-game .game-boss-hud progress::-moz-progress-bar {background:linear-gradient(90deg,#6de4d9,#bc82f3);}
+.aurora-game .game-boss-hud:not([hidden])~.game-notice {top:42px;}
+@media(max-width:600px){.aurora-game .game-boss-hud {width:72%;top:6px;}.aurora-game .game-boss-hud>div {font-size:9px;letter-spacing:0;}.aurora-game .game-boss-hud:not([hidden])~.game-upgrade {top:36px;}.aurora-game .game-boss-hud:not([hidden])~.game-notice {top:64px;}}
+
+.aurora-game .game-warden-debris {aspect-ratio:300/164;}
+
+/* v2.20 – local record and independent music volume. */
+.aurora-game .game-best {display:flex;align-items:baseline;gap:6px;color:#a8e7db;font-size:10px;font-weight:650;letter-spacing:.08em;white-space:nowrap;}
+.aurora-game .game-best output {font-size:13px;color:#c3e9e3;letter-spacing:.03em;}
+.aurora-game .game-record {color:#81ffdc;font-size:12px;font-weight:750;letter-spacing:.12em;}
+.aurora-game .game-record[hidden] {display:none!important;}
+.aurora-game .game-music-control {display:flex;align-items:center;gap:8px;font-size:11px;color:#bcd8e4;white-space:nowrap;}
+.aurora-game .game-music-control span {min-width:66px;}
+.aurora-game .game-music-control input {width:80px;min-width:60px;height:24px;accent-color:#69e6cb;cursor:pointer;margin:0;}
+.aurora-game .game-music-control input:focus-visible {outline:2px solid #79ffe1;outline-offset:2px;}
+@media(max-width:600px){.aurora-game .game-best{font-size:8px;gap:4px;}.aurora-game .game-best output{font-size:11px;}.aurora-game .game-music-control{gap:4px;}.aurora-game .game-music-control input{width:64px;}}
+@media(max-height:400px){.aurora-game .game-over{gap:7px;}.aurora-game .game-over h2{font-size:30px;}.aurora-game .game-over strong{display:inline;margin:0 0 0 6px;font-size:19px;}}

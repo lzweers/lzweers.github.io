@@ -222,7 +222,7 @@
     }
     frame = requestAnimationFrame(tick);
   }
-  function canRun() { return !paused && !reduced.matches && visible && !document.hidden && width > 0 && height > 0; }
+  function canRun() { return !document.body.classList.contains("aurora-game-active") && !paused && !reduced.matches && visible && !document.hidden && width > 0 && height > 0; }
   function sync() {
     if (canRun()) { if (frame === null) { last = 0; frame = requestAnimationFrame(tick); } }
     else if (frame !== null) { cancelAnimationFrame(frame); frame = null; last = 0; }
@@ -254,6 +254,7 @@
   else window.addEventListener("resize", () => { resize(); sync(); });
   if (!continuum && "IntersectionObserver" in window) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
   document.addEventListener("visibilitychange", sync);
+  document.addEventListener("portfolio:game-mode", sync);
   reduced.addEventListener("change", sync);
   mobile.addEventListener("change", sync);
   sync();

@@ -51,7 +51,7 @@
     const stopTimer = () => { clearTimeout(timer); timer = null; };
     const schedule = () => {
       stopTimer();
-      if (playing && !document.hidden && !motion.length) timer = setTimeout(() => show(index + 1), interval);
+      if (playing && !document.body.classList.contains("aurora-game-active") && !document.hidden && !motion.length) timer = setTimeout(() => show(index + 1), interval);
     };
     function setPlaying(value) {
       playing = value;
@@ -134,6 +134,10 @@
     });
     hero.addEventListener("focusin", e => { if (e.target.matches(".showcase-slide")) setPlaying(false); });
     document.addEventListener("visibilitychange", schedule);
+    document.addEventListener("portfolio:game-mode", () => {
+      if (document.body.classList.contains("aurora-game-active")) settleMotion();
+      schedule();
+    });
     if (reduced.addEventListener) reduced.addEventListener("change", e => { if(e.matches) { settleMotion(); setPlaying(false); } });
     get(".showcase-progress").style.gridTemplateColumns = `repeat(${slides.length}, minmax(0, 1fr))`;
     hero.classList.add("is-enhanced");
